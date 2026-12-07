@@ -226,6 +226,7 @@ A sidebar row — avatar, name and organization, ⇅ — opening a menu with you
 | `compact` | `boolean` | `false` | Just the avatar (with the invite count) — for a navigation rail or a tight header; the menu is the same |
 | `navLinkProps` | `UserButtonNavLinkProps` | — | Restyles the sidebar row to fit your design: Mantine style props, `className`, `classNames`, `styles` (NavLink Styles API: `root`, `label`, `description`, `section`, …). Each replaces the SDK's default for it (`h="100%"`, `px="md"`, square corners). Not used when `compact` |
 | `avatarSize` | `MantineSize \| number` | `'md'` | The avatar's size, in the row and when `compact` |
+| `footer` | `ReactNode` | — | A line at the foot of the menu, small and dimmed after a divider: the app's build, e.g. `Version 1.2.0 · a1b2c3d · 7 Dec 2026` |
 
 Without these two props the button keeps the SDK's own look. A sidebar in another design passes them instead of overriding the SDK's styles in CSS:
 

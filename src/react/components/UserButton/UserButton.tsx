@@ -12,7 +12,7 @@ import {
   type NavLinkProps,
 } from '@mantine/core';
 import { ChevronsUpDown, LogOut, Settings } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import type { Org } from '../../../auth/types';
 import { useT } from '../../context';
@@ -45,6 +45,11 @@ export interface UserButtonProps {
   navLinkProps?: UserButtonNavLinkProps;
   /** The avatar's size, in the row and when `compact`: a Mantine size or px. */
   avatarSize?: MantineSize | number;
+  /**
+   * A line at the foot of the menu, small and dimmed after a divider — the app's build, for telling a report which
+   * release it was on: `Version 1.2.0 · a1b2c3d · 7 Dec 2026`. Omitted, the menu ends with Sign out.
+   */
+  footer?: ReactNode;
 }
 
 /** The row's own content (avatar, name, organization, ⇅) stays the SDK's; everything else about the NavLink is open. */
@@ -63,6 +68,7 @@ export function UserButton({
   compact = false,
   navLinkProps,
   avatarSize = 'md',
+  footer,
 }: UserButtonProps) {
   const t = useT();
   const { user, signOut } = useAuth();
@@ -180,6 +186,14 @@ export function UserButton({
           <Menu.Item leftSection={<LogOut size={20} />} onClick={handleSignOut}>
             {t('user.signOut')}
           </Menu.Item>
+          {footer && (
+            <>
+              <Menu.Divider />
+              <Text fz="xs" c="dimmed" px="sm" py="xs">
+                {footer}
+              </Text>
+            </>
+          )}
         </Menu.Dropdown>
       </Menu>
       {settingsMounted && (

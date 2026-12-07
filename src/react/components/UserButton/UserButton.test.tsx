@@ -8,6 +8,23 @@ describe('UserButton', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('ends its menu with the footer the app gives, its build for example', async () => {
+    renderWithSaaS(<UserButton footer="Version 1.2.0 · a1b2c3d · 7 Dec 2026" />, { user: testUser });
+
+    await userEvent.click(screen.getByRole('button', { name: 'User menu' }));
+
+    expect(await screen.findByText('Version 1.2.0 · a1b2c3d · 7 Dec 2026')).toBeInTheDocument();
+  });
+
+  it('ends its menu with Sign out when there is no footer', async () => {
+    renderWithSaaS(<UserButton />, { user: testUser });
+
+    await userEvent.click(screen.getByRole('button', { name: 'User menu' }));
+
+    expect(await screen.findByRole('menuitem', { name: 'Sign out' })).toBeInTheDocument();
+    expect(screen.queryByText(/^Version /)).not.toBeInTheDocument();
+  });
+
   it('switches organization from the menu', async () => {
     const acme = { id: 'o1', name: 'Acme Corp', slug: 'acme', role: 'owner' };
     const beta = { id: 'o2', name: 'Beta LLC', slug: 'beta', role: 'member' };
