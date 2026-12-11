@@ -118,7 +118,15 @@ export function UserButton({
 
   return (
     <>
-      <Menu opened={opened} onChange={toggleMenu} position="bottom-end" width={300} withinPortal>
+      {/* A label shrinks to its room (minWidth 0) so long names cut with "…" instead of pushing the right section out */}
+      <Menu
+        opened={opened}
+        onChange={toggleMenu}
+        position="bottom-end"
+        width={300}
+        withinPortal
+        styles={{ itemLabel: { minWidth: 0 } }}
+      >
         <Menu.Target>
           {compact ? (
             <UnstyledButton aria-label={t('user.menu')} bdrs="xl" display="flex">

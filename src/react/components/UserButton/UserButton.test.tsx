@@ -1,4 +1,4 @@
-import { renderWithSaaS, screen, testUser, userEvent } from '../../../test';
+import { renderWithSaaS, screen, testUser, userEvent, within } from '../../../test';
 import { UserButton } from './UserButton';
 
 describe('UserButton', () => {
@@ -41,6 +41,25 @@ describe('UserButton', () => {
 
     expect(selectOrg).toHaveBeenCalledWith('o2');
     expect(onOrgChange).toHaveBeenCalledWith(beta);
+  });
+
+  it('lists each organization on two lines, its name over the role, and marks the current one', async () => {
+    const acme = { id: 'o1', name: 'Acme Corp', slug: 'acme', role: 'owner' };
+    const beta = { id: 'o2', name: 'A very long organization name for a narrow menu', slug: 'beta', role: 'admin' };
+    renderWithSaaS(<UserButton />, { user: testUser, selectedOrg: beta, org: { orgs: [acme, beta] as never } });
+
+    await userEvent.click(screen.getByRole('button', { name: 'User menu' }));
+    const current = await screen.findByRole('menuitem', { name: /A very long organization name/ });
+
+    // The role is the row's second line, inside its label, so the right section holds only the ✓
+    const name = within(current).getByText('A very long organization name for a narrow menu');
+    const role = within(current).getByText('Admin');
+    expect(name.parentElement).toBe(role.parentElement);
+    expect(
+      current.querySelector('.mantine-Menu-itemSection[data-position="right"] [data-symbol="check"]'),
+    ).not.toBeNull();
+    expect(current).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('menuitem', { name: /Acme Corp/ })).not.toHaveAttribute('aria-current');
   });
 
   it('signs out and calls onSignOut', async () => {
