@@ -106,7 +106,7 @@ src/
       ui/                       # SDK building blocks (AuthCard, AuthActions, CodeInput, CopyField, RoleBadge, ...) + symbols.ts, its own icons
       SignIn/                   # Sign-in / sign-up flow, split into screens + flow hooks
       UserButton/               # Avatar menu, org switcher, opens SettingsPanel
-      SettingsPanel/            # M3 full-screen dialog: SettingsNav beside the section (sm+), one pane on phones
+      SettingsPanel/            # A large dialog (full screen on phones): SettingsNav beside the section from sm, one pane below
         sections/               # Profile, Organization, People, ApiKeys, Invites, Billing
       FaceScanner/, AvatarUpload/
   components/uiKit/             # The boilerplate's LM3 kit, copied unchanged (AppAlert, BottomSheet, ConfirmDialog, ListItem, ...)

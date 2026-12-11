@@ -11,13 +11,14 @@ vi.mock('@/hooks/useScreen', async (importOriginal) => ({
 
 // Wide screens (the default here): the sections listed beside the open one
 const nav = () => within(screen.getByRole('navigation', { name: 'Settings menu' }));
+const modalRoot = () => document.querySelector('.mantine-Modal-root');
 const tabNames = () =>
   nav()
     .getAllByRole('button')
     .map((item) => item.textContent);
 
 describe('SettingsPanel', () => {
-  beforeEach(() => vi.mocked(useBelow).mockReturnValue(false));
+  beforeEach(() => vi.mocked(useBelow).mockReset().mockReturnValue(false));
 
   it('shows a member Profile, Organization (their list) and Invites', () => {
     renderWithSaaS(<SettingsPanel opened onClose={() => {}} />, {
@@ -52,24 +53,43 @@ describe('SettingsPanel', () => {
     expect(nav().getByRole('button', { name: /Invites/ })).toHaveTextContent('2');
   });
 
-  it('opens full screen on Profile and closes from its ✕', async () => {
+  it('opens as a large dialog over the app on Profile, with a scrim, and closes from its ✕', async () => {
     const onClose = vi.fn();
     renderWithSaaS(<SettingsPanel opened onClose={onClose} />, { user: testUser });
     expect(nav().getByRole('button', { name: 'Profile' })).toHaveAttribute('aria-current', 'page');
+    expect(modalRoot()).not.toHaveAttribute('data-full-screen');
+    expect(document.querySelector('.mantine-Modal-overlay')).toBeInTheDocument();
+
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('on phones shows one pane at a time: the sections, then one under a back arrow', async () => {
+  it('on phones fills the screen, one pane at a time: the sections, then one under a back arrow', async () => {
     vi.mocked(useBelow).mockReturnValue(true);
     renderWithSaaS(<SettingsPanel opened onClose={() => {}} />, { user: testUser });
+    expect(modalRoot()).toHaveAttribute('data-full-screen');
     const list = within(screen.getByRole('list', { name: 'Settings menu' }));
 
     await userEvent.click(list.getByRole('button', { name: /^Invites/ }));
     expect(screen.queryByRole('list', { name: 'Settings menu' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Invites' })).toBeInTheDocument();
+    // In a section the ← takes the ✕'s place
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Back' }));
     expect(screen.getByRole('list', { name: 'Settings menu' })).toBeInTheDocument();
+  });
+
+  it('on a narrow tablet stays a dialog, one pane at a time, its ✕ always there', async () => {
+    // Below sm (840), from xs (600) up
+    vi.mocked(useBelow).mockImplementation((breakpoint) => breakpoint === 'sm');
+    renderWithSaaS(<SettingsPanel opened onClose={() => {}} />, { user: testUser });
+    expect(modalRoot()).not.toHaveAttribute('data-full-screen');
+
+    await userEvent.click(
+      within(screen.getByRole('list', { name: 'Settings menu' })).getByRole('button', { name: /^Invites/ }),
+    );
+    expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 });

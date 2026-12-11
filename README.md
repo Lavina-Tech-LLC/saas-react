@@ -242,7 +242,7 @@ Without these two props the button keeps the SDK's own look. A sidebar in anothe
 
 ### `<SettingsPanel />`
 
-Settings as a full-screen page (a full-screen Modal: header with back, title and ✕; a sidebar of sections on the left, the section in a centered column that scrolls on its own; below 992px the sidebar folds behind a menu toggle in the header): profile, organization, people, API keys, invites, billing. Each tab is a column of settings rows; tabs follow the user's role in the selected organization. Opened by `<UserButton>` — which downloads the panel only when it is first opened (it starts as soon as the menu opens), so an app's first download leaves it out — or standalone:
+Settings in a large dialog over the app (the theme's dialog header, title and ✕; the sections listed on the left, the open one beside them, scrolling on its own; below 840px one pane at a time — the sections, then one under ←; on phones, below 600px, it fills the screen, as M3 keeps full-screen dialogs for phones): profile, organization, people, API keys, invites, billing. Each tab is a column of settings rows; tabs follow the user's role in the selected organization. Opened by `<UserButton>` — which downloads the panel only when it is first opened (it starts as soon as the menu opens), so an app's first download leaves it out — or standalone:
 
 ```tsx
 <SettingsPanel opened={opened} onClose={close} defaultTab="people" />

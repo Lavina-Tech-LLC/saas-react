@@ -22,7 +22,8 @@ const count = (key: SettingsTab, invites: number) =>
     </Badge>
   ) : null;
 
-// The Google Account rail: a tonal icon circle and the name; the open section sits on a pill in the card tone
+// The Google Account rail: a tonal icon circle and the name; the open section sits on a pill in the dialog's tile tone
+// (the second of LM3's two backgrounds, as the tiles in the section beside it)
 const navStyles = (active: boolean) => ({
   root: {
     width: 'fit-content',
@@ -30,14 +31,14 @@ const navStyles = (active: boolean) => ({
     minHeight: 52,
     borderRadius: 999,
     padding: '6px 20px 6px 6px',
-    '--nl-bg': 'var(--m3-surface)',
+    '--nl-bg': 'var(--m3-dialog-tile)',
     '--nl-color': 'var(--mantine-color-text)',
   },
   section: { marginInlineEnd: 12 },
   label: { fontWeight: active ? 600 : 500 },
 });
 
-/** The sections beside the open one (from sm 840), as on myaccount.google.com. */
+/** The sections beside the open one (from sm 840, in the settings dialog), as on myaccount.google.com. */
 export function SettingsNav({ items, active, onSelect, invites }: SettingsNavProps) {
   const t = useT();
   return (
