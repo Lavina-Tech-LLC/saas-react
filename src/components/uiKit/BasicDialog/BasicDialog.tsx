@@ -1,32 +1,31 @@
 import { Group, Modal, Stack, Text, ThemeIcon, type MantineColor } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import classes from '@/components/uiKit/AppModal/Dialog.module.css';
-import { tonalEdge } from '@/styles/tonalEdge';
-
-// The tile gets the tonal buttons' thin edge, so it holds its shape on the dialog surface like a tonal button does
-const ICON_EDGE = tonalEdge('ti', ['light'], 'filled');
+import classes from '@/components/uiKit/AppModal/AppModal.module.css';
+import { type IconComponent } from '@/components/uiKit/Icon';
 
 interface BasicDialogProps {
   opened: boolean;
   onClose: () => void;
   title: string;
   /** A tonal tile in `iconColor` before the title (e.g. a trash can on a delete). */
-  icon?: LucideIcon;
+  icon?: IconComponent;
   /** The tile's color (e.g. red on a delete); the primary color by default. */
   iconColor?: MantineColor;
   description?: ReactNode;
-  /** Extra content between the text and the actions: a field, a choice list. */
+  /** Extra content between the text and the actions: one or two fields or selects, a choice list. */
   children?: ReactNode;
   /** The dismissive button outlined (`variant="default"`) first, the confirming one filled last (red when destructive). */
   actions: ReactNode;
   /** A request is running: Esc, the scrim and the ✕ stop closing the dialog (disable its buttons too). */
   busy?: boolean;
+  /** After the close animation (a form can keep its last values until then). */
+  onExitTransitionEnd?: () => void;
 }
 
-// LM3 §20 — a dialog for a short decision; it stays small and centered on phones. Forms and content go in AppModal.
+// LM3 §20 — a dialog for a short decision or a one- or two-field form (a name, a pick); it stays small and centered
+// on phones. Longer forms and content go in AppModal.
 export function BasicDialog({
   opened,
   onClose,
@@ -37,12 +36,14 @@ export function BasicDialog({
   children,
   actions,
   busy,
+  onExitTransitionEnd,
 }: BasicDialogProps) {
   const { t } = useTranslation();
   return (
     <Modal
       opened={opened}
       onClose={onClose}
+      onExitTransitionEnd={onExitTransitionEnd}
       size="md"
       closeOnEscape={!busy}
       closeOnClickOutside={!busy}
@@ -52,16 +53,8 @@ export function BasicDialog({
       title={
         Icon ? (
           <Group component="span" gap="sm" wrap="nowrap">
-            <ThemeIcon
-              component="span"
-              variant="light"
-              color={iconColor}
-              size={30}
-              radius="sm"
-              vars={ICON_EDGE}
-              aria-hidden
-            >
-              <Icon size={17} />
+            <ThemeIcon component="span" variant="tile" color={iconColor} size={30} aria-hidden>
+              <Icon size={18} />
             </ThemeIcon>
             <span>{title}</span>
           </Group>
@@ -72,7 +65,7 @@ export function BasicDialog({
     >
       <Stack gap="md">
         {description && (
-          <Text fz="sm" lh={1.6} c="dimmed" style={{ overflowWrap: 'anywhere' }}>
+          <Text fz="sm" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
             {description}
           </Text>
         )}

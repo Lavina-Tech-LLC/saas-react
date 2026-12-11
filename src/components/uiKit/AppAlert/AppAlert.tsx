@@ -1,7 +1,8 @@
 import { Alert, Box, Group } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { type IconComponent } from '@/components/uiKit/Icon';
 
 import { AlertActionButton } from './AlertActionButton';
 import { SEVERITY, type AlertAction, type AlertSeverity } from './severity';
@@ -14,7 +15,7 @@ interface AppAlertProps {
   title?: string;
   children: ReactNode;
   /** Replaces the severity's icon. */
-  icon?: LucideIcon;
+  icon?: IconComponent;
   /** One action, on the right of the text (under it when there is no room). */
   action?: AlertAction;
   /** Shows a ✕ that calls it. */
@@ -41,7 +42,7 @@ export function AppAlert({ severity = 'info', title, children, icon, action, onC
           <Box flex="1 1 240px" miw={0}>
             {children}
           </Box>
-          <AlertActionButton action={action} color={color} />
+          <AlertActionButton action={action} color={color} variant="light" />
         </Group>
       ) : (
         children

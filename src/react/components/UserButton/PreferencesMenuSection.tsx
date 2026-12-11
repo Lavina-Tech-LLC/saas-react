@@ -1,6 +1,7 @@
 import { Menu, Text, useComputedColorScheme, useMantineColorScheme, type MantineColorScheme } from '@mantine/core';
-import { Check, Languages, Moon, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
+
+import { CheckIcon, DarkModeIcon, LightModeIcon, TranslateIcon } from '@/components/uiKit/Icon';
 
 import { SUPPORTED_LOCALES, type Locale } from '../../../i18n';
 import { useSaaSContext } from '../../context';
@@ -8,7 +9,7 @@ import { useSaaSContext } from '../../context';
 // Each language named in itself, so people find theirs whatever the current language is
 const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', ru: 'Русский', uz: 'O‘zbekcha' };
 // M3 marks the chosen option with a check, not a radio dot
-const CHECK = <Check size={18} />;
+const CHECK = <CheckIcon size={18} />;
 
 /** A row that opens its choices to the side: the icon, the setting's name and its current value, dimmed. */
 function ChoiceRow({
@@ -54,7 +55,7 @@ export function PreferencesMenuSection() {
     <>
       <Menu.Label>{t('user.preferences')}</Menu.Label>
       <ChoiceRow
-        icon={scheme === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
+        icon={scheme === 'dark' ? <DarkModeIcon size={20} /> : <LightModeIcon size={20} />}
         label={t('user.theme')}
         value={themes[colorScheme]}
       >
@@ -67,7 +68,7 @@ export function PreferencesMenuSection() {
         </Menu.RadioGroup>
       </ChoiceRow>
       {onLocaleChange && (
-        <ChoiceRow icon={<Languages size={20} />} label={t('user.language')} value={LANGUAGE_NAMES[locale]}>
+        <ChoiceRow icon={<TranslateIcon size={20} />} label={t('user.language')} value={LANGUAGE_NAMES[locale]}>
           <Menu.RadioGroup value={locale} onChange={(value) => onLocaleChange(value as Locale)}>
             {SUPPORTED_LOCALES.map((code) => (
               <Menu.RadioItem key={code} value={code} lang={code} checkIcon={CHECK}>

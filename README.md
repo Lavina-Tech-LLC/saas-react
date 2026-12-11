@@ -6,7 +6,7 @@ Auth SDK for [SaaS Support](https://saas-support.com) — drop-in sign-in, user 
 yarn add @saas-support/react
 ```
 
-**Requires** React ≥ 19.2, `@mantine/core` + `@mantine/hooks` 9, and `lucide-react` — all provided by your app (peer dependencies).
+**Requires** React ≥ 19.2 and `@mantine/core` + `@mantine/hooks` 9 — both provided by your app (peer dependencies). Its icons are LM3's Material Symbols, built in.
 
 ## Quick Start
 
@@ -539,7 +539,7 @@ Components are Mantine components built from the LM3 UI kit and rendered in your
 |---|---|
 | Self-contained, Shadow DOM, own CSS | Mantine components styled by the host theme |
 | `appearance` prop on the provider and components | Removed — style through your Mantine theme |
-| Works without Mantine; React ≥ 17 | Peer deps: `@mantine/core` + `@mantine/hooks` 9, `lucide-react`, React ≥ 19.2 |
+| Works without Mantine; React ≥ 17 | Peer deps: `@mantine/core` + `@mantine/hooks` 9, React ≥ 19.2 |
 | `<SaaSProvider>` anywhere | `<SaaSProvider>` must be inside `<MantineProvider>` |
 | `<SettingsPanel onClose>` full-page overlay, mounted to open | `<SettingsPanel opened onClose>` full-page settings, controlled by `opened` |
 | `afterSignInUrl` accepted but ignored | Works (full-page redirect); prefer `onSignIn` for router navigation |
@@ -585,7 +585,7 @@ yarn lint && yarn test && yarn build
 
 **Try it in an app before publishing** — either:
 
-- **Link it** while you work: in the app's `frontend/package.json` set `"@saas-support/react": "link:<path-to>/SaaS react"` and keep `yarn dev` running. The app's Vite config must dedupe `react`, `react-dom`, `@mantine/core`, `@mantine/hooks` and `lucide-react`, or the app loads two copies of them. Switch back to `"^x.y.z"` before committing the app.
+- **Link it** while you work: in the app's `frontend/package.json` set `"@saas-support/react": "link:<path-to>/SaaS react"` and keep `yarn dev` running. The app's Vite config must dedupe `react`, `react-dom`, `@mantine/core` and `@mantine/hooks`, or the app loads two copies of them. Switch back to `"^x.y.z"` before committing the app.
 - **Pack it** for a final check: `yarn build && yarn pack -o saas-support-react-<version>.tgz`, then `yarn add @saas-support/react@file:<path>/saas-support-react-<version>.tgz` in the app.
 
 **Release:** bump `version`, commit `chore: release vX.Y.Z`, tag `vX.Y.Z` and push the tag — CI publishes to npm. Details in `CLAUDE.md` → *Versioning & Releases*.

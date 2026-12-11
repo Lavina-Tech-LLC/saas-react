@@ -1,1 +1,1 @@
-export * from './RelativeTime';
+export { RelativeTime } from './RelativeTime';

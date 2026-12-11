@@ -1,9 +1,9 @@
 import { Stack } from '@mantine/core';
-import { Check } from 'lucide-react';
 import { useState } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { CheckIcon } from '@/components/uiKit/Icon';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
 import { SECTION_GAP } from '@/styles/spacing';
 
@@ -50,7 +50,9 @@ export function OrganizationSection({ onOrgDeleted, onOrgUpdated }: Organization
           {t('org.updated')}
         </AppAlert>
       )}
-      {deleted && <EmptyState icon={Check} color="green" title={t('org.deleted')} description={t('org.deletedHint')} />}
+      {deleted && (
+        <EmptyState icon={CheckIcon} color="green" title={t('org.deleted')} description={t('org.deletedHint')} />
+      )}
       {owner && (
         <SettingsGroup title={t('org.currentTitle')}>
           <OrgDetailRows org={owner} onUpdated={handleUpdated} />

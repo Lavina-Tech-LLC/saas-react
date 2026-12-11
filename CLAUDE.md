@@ -44,7 +44,8 @@ It is consumed **only by Lavina apps**, which all run Mantine with the LM3 theme
 
 ## Tech Stack
 
-- **Runtime peers:** React 19.2, `@mantine/core` + `@mantine/hooks` 9, `lucide-react` — peer dependencies, never bundled
+- **Runtime peers:** React 19.2, `@mantine/core` + `@mantine/hooks` 9 — peer dependencies, never bundled
+- **Icons:** Material Symbols Rounded, LM3's (§9): the kit's `@/components/uiKit/Icon` (copied from LStudio) and the few the kit lacks in `src/react/components/ui/symbols.ts` (written by `node scripts/material-symbols.mjs` from `symbols.json` beside it). Never `lucide-react` or another set (ESLint and the kit's Icon test check)
 - **Build:** Vite+ `vp pack` (tsdown) — the `pack` block in `vite.config.ts`: `index` + `react` entries, ESM (`.js`) + CJS (`.cjs`) with their `.d.ts` / `.d.cts`, `unbundle: true` (one file per source module), `css: { inject: true }` (each kit CSS Module's JS imports its own `.css`) and `"sideEffects": ["**/*.css"]`, so an app's bundler drops what it doesn't use and splits what loads lazily; `platform: 'browser'`. Same toolchain as the boilerplate (Mantine's `vite-min-template`)
 - **Tests:** Vitest 5 through Vite+ (`vp test`) + jsdom + React Testing Library
 - **Language:** TypeScript 6.0 (typescript-eslint does not support 7 yet)
@@ -56,9 +57,9 @@ SDK-only rules that extend or override shared conventions:
 
 - **Package manager: Yarn 4.18.1**, pinned in the repo (`.yarn/releases/`, `yarnPath` in `.yarnrc.yml`, `packageManager` in `package.json`; a global Yarn 1 hands over to it) with `nodeLinker: node-modules` and Yarn's safe defaults (no install scripts, the 1-day minimum package age) — never `bun` or `npm` (except `npm publish` in CI). Node ≥ 22.18.
 - **It is a library, not an app.** No TanStack Router / Query, Axios, Zustand, or i18next: transport is `core/transport.ts` (fetch), state is React context, routing is the host's job (components take callbacks such as `onSignIn`, `onOrgChange`).
-- **Never bundle a peer.** Anything imported from `react`, `react-dom`, `@mantine/*` or `lucide-react` must stay a peer dependency in `package.json` — tsdown never bundles a package listed in `peerDependencies`; check `dist/` imports them after a build. Adding a runtime dependency is a breaking decision — ask first.
-- **The UI kit is the boilerplate's, copied unchanged.** `src/components/uiKit/<Name>/` folders are copied verbatim from the boilerplate (`Saas support boilerplate/frontend/src/components/uiKit/`) — same names, same CSS Modules; never rename or edit them here (fix the boilerplate, then copy again). Their small helpers come along at the same paths: `src/hooks/` (useScreen, useSwipeToClose, useVerticalWheelPassThrough), `src/styles/` (lines, spacing, iconSize, tonalEdge, tableScrollArea, m3/contrast), `src/utils/format.ts`. The SDK's own screens (`src/react/components/`) are built from the kit and LM3 (`src/design/docs/`) — kit pieces first, then theme-styled Mantine.
-- **Aliases make the kit portable.** `@/*` → `src/*` and `react-i18next` → `src/lib/i18nAdapter.ts` (the kit's `useTranslation().t` served by the SDK's dictionaries), set in `tsconfig.json` paths, `vite.config.ts` `resolve.alias` and the `pack` `alias`. Kit strings (`common.close`, `common.moreActions`, …) live in the SDK's locales like any other key. The kit's extra Mantine variants (ActionIcon `standard`, Button `adaptive`) are typed in `src/types/mantineVariants.d.ts`.
+- **Never bundle a peer.** Anything imported from `react`, `react-dom` or `@mantine/*` must stay a peer dependency in `package.json` — tsdown never bundles a package listed in `peerDependencies`; check `dist/` imports them after a build. Adding a runtime dependency is a breaking decision — ask first.
+- **The UI kit is the boilerplate's, copied unchanged.** `src/components/uiKit/<Name>/` folders are copied verbatim from LStudio's LM3 app (`Saas support boilerplate/frontend/react/lm3/src/components/uiKit/`), tests included — same names, same CSS Modules; never rename or edit them here (fix LStudio, then copy again). Their small helpers come along at the same paths: `src/hooks/` (useScreen, useSwipeToClose), `src/styles/` (lines, spacing, iconSize, tonalEdge, tableScrollArea, motion, overlayMotion, pageFrame, m3/contrast), `src/test/viewport.ts`. `src/utils/format.ts` is the SDK's own: the kit's names and arguments on the browser's Intl, as the SDK takes no date library. Kit tests that need an app around them (RelativeTime's, ScrollerTabs') are kept out of the run and the type check (`KIT_TESTS_FOR_APPS` in `vite.config.ts`, `exclude` in `tsconfig.json`); the kit's tests that read the LM3 theme get the answers it gives from `src/test/render.tsx`'s host-like theme. The SDK's own screens (`src/react/components/`) are built from the kit and LM3 (`src/design/docs/`) — kit pieces first, then theme-styled Mantine.
+- **Aliases make the kit portable.** `@/*` → `src/*`, `react-i18next` → `src/lib/i18nAdapter.ts` (the kit's `useTranslation().t` served by the SDK's dictionaries) and `@/components/uiKit/PageLayout` → `src/lib/pageLayoutAdapter.ts` (the two page hooks the kit's tables read; the SDK's screens are never in a page), set in `tsconfig.json` paths, `vite.config.ts` `resolve.alias` and the `pack` `alias`. Kit strings (`common.close`, `common.moreActions`, …) live in the SDK's locales like any other key. The kit's extra Mantine variants (ActionIcon `standard`, Button `adaptive`) are typed in `src/types/mantineVariants.d.ts`.
 - **No styles of its own beyond the kit.** No new CSS files, no Shadow DOM, no hex colors: LM3 tokens and theme defaults only, so the host theme applies. Components must work in light and dark.
 - **Own i18n.** All user-facing text goes through `useT()` / `t('key')` from `src/i18n` — flat dot keys, `{var}` interpolation. `en.ts` is the source of truth; `ru.ts` and `uz.ts` are typed `Dictionary` and must have every key. The components load only the active language (`i18n/loadDictionary.ts`, `react/useDictionary.ts`): English is built in, Russian and Uzbek are dynamic imports — never import `locales/ru` or `locales/uz` statically outside `locales/index.ts` (the public `dictionaries`), or every app downloads all three again.
 - **Shared state lives in `SaaSProvider`.** Org and invite state are created once (`useOrgState`, `useMyInvitesState`) and read through `OrgContext` / `InvitesContext`. Public hooks (`useOrg`, `useInvites`) only read context — never create a second copy of server state in a component.
@@ -102,7 +103,7 @@ src/
     context.ts, sharedState.ts  # SaaSContext, OrgContext, InvitesContext
     hooks/                      # Public hooks (useAuth, useOrg, useInvites, usePasswordReset, ...) + internal state hooks
     components/
-      ui/                       # SDK building blocks (AuthCard, AuthActions, CodeInput, CopyField, RoleBadge, ...)
+      ui/                       # SDK building blocks (AuthCard, AuthActions, CodeInput, CopyField, RoleBadge, ...) + symbols.ts, its own icons
       SignIn/                   # Sign-in / sign-up flow, split into screens + flow hooks
       UserButton/               # Avatar menu, org switcher, opens SettingsPanel
       SettingsPanel/            # M3 full-screen dialog: SettingsNav beside the section (sm+), one pane on phones
@@ -111,6 +112,7 @@ src/
   components/uiKit/             # The boilerplate's LM3 kit, copied unchanged (AppAlert, BottomSheet, ConfirmDialog, ListItem, ...)
   hooks/, styles/, utils/       # The kit's helpers, copied at the boilerplate's paths
   lib/i18nAdapter.ts            # react-i18next stand-in for the kit (alias)
+  lib/pageLayoutAdapter.ts      # PageLayout stand-in for the kit's tables (alias)
   types/                        # CSS Module and Mantine variant typings for the kit
   test/                         # Vitest setup, render (Mantine + host-like theme), renderWithSaaS (stub client, preset user / org / invites)
 ```

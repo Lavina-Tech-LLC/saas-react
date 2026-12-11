@@ -7,7 +7,7 @@ import { formatDateTime, formatRelative } from '@/utils/format';
 export function RelativeTime({ value }: { value: string }) {
   const { i18n } = useTranslation();
   return (
-    <Tooltip label={formatDateTime(value)}>
+    <Tooltip label={formatDateTime(value, i18n.language)}>
       <Text component="time" dateTime={value} fz="sm" style={{ whiteSpace: 'nowrap' }}>
         {formatRelative(value, i18n.language)}
       </Text>

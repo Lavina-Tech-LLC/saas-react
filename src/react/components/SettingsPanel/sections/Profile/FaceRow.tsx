@@ -1,9 +1,9 @@
 import { Button, Text } from '@mantine/core';
-import { ChevronRight, ScanFace } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { AppModal } from '@/components/uiKit/AppModal';
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
+import { ChevronRightIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
@@ -12,6 +12,7 @@ import type { FaceSample } from '../../../../../auth/types';
 import { useSaaSContext } from '../../../../context';
 import { useFace } from '../../../../hooks/useFace';
 import { FaceScanner } from '../../../FaceScanner/FaceScanner';
+import { FaceIcon } from '../../../ui/symbols';
 
 const DEFAULT_POSES: FacePose[] = ['center', 'left', 'right', 'up', 'down'];
 
@@ -52,13 +53,13 @@ export function FaceRow() {
   return (
     <>
       <ListItem
-        leading={<ScanFace />}
+        leading={<FaceIcon />}
         headline={t('face.row')}
         supportingText={`${status?.enrolled ? t('face.on') : t('face.off')} · ${
           required ? t('face.requiredShort') : t('face.optionalShort')
         }`}
         wrapText
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={press}
       />
       <BottomSheet

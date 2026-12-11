@@ -1,1 +1,1 @@
-export * from './SettingsGroup';
+export { SettingsGroup } from './SettingsGroup';

@@ -1,5 +1,4 @@
 import { ActionIcon, Avatar, Box, Stack, Text, Title, Tooltip } from '@mantine/core';
-import { Camera } from 'lucide-react';
 import { useState } from 'react';
 
 import type { TranslationKey } from '../../../../../i18n';
@@ -8,6 +7,7 @@ import { useAuth } from '../../../../hooks/useAuth';
 import { useProfile } from '../../../../hooks/useProfile';
 import { AvatarUploadModal } from '../../../AvatarUpload/AvatarUploadModal';
 import { userInitial } from '../../../ui/initials';
+import { PhotoCameraIcon } from '../../../ui/symbols';
 
 // A solid tonal circle on the photo's edge, cut out of it by a ring in the page tone (as on Google's profile photo)
 const CAMERA = {
@@ -47,7 +47,7 @@ export function ProfileHero({ onSaved }: { onSaved: (notice: TranslationKey) => 
             onClick={() => setOpened(true)}
             style={CAMERA}
           >
-            <Camera size={18} />
+            <PhotoCameraIcon size={18} />
           </ActionIcon>
         </Tooltip>
       </Box>

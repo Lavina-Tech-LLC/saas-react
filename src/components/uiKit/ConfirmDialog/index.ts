@@ -1,1 +1,1 @@
-export * from './ConfirmDialog';
+export { ConfirmDialog } from './ConfirmDialog';

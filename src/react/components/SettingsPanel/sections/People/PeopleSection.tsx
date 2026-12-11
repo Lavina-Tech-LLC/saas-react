@@ -1,9 +1,9 @@
 import { Stack } from '@mantine/core';
-import { Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { GroupIcon } from '@/components/uiKit/Icon';
 import { SECTION_GAP } from '@/styles/spacing';
 
 import { useSaaSContext } from '../../../../context';
@@ -31,7 +31,7 @@ export function PeopleSection() {
   }, [orgId, refreshMembers, refreshInvites, refreshInviteLinks]);
 
   if (!orgId) {
-    return <EmptyState icon={Users} title={t('people.noOrgTitle')} description={t('settings.selectOrgMembers')} />;
+    return <EmptyState icon={GroupIcon} title={t('people.noOrgTitle')} description={t('settings.selectOrgMembers')} />;
   }
 
   return (

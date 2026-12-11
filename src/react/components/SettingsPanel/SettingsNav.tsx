@@ -1,6 +1,6 @@
 import { Badge, Box, NavLink, Stack, ThemeIcon } from '@mantine/core';
-import { ChevronRight } from 'lucide-react';
 
+import { ChevronRightIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { SegmentedList } from '@/components/uiKit/SegmentedList';
 
@@ -85,7 +85,7 @@ export function SettingsSectionList({ items, onSelect, invites }: Omit<SettingsN
           trailing={
             <>
               {count(key, invites)}
-              <ChevronRight size={20} />
+              <ChevronRightIcon size={20} />
             </>
           }
           onClick={() => onSelect(key)}

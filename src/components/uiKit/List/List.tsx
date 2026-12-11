@@ -7,7 +7,12 @@ import { ListContext, type ListDividers } from './listContext';
 interface ListProps {
   /** ListItem elements. */
   children: ReactNode;
-  /** Hairlines between the rows: `inset` (from the text, M3's inset divider) or `full`. Default: none. */
+  /** One UI's grouped list (the default): the rows in one container with the cards' corners, set off by its tone and
+   *  parted by hairlines from where their words start. `false` for plain rows where something else frames them: a
+   *  dialog's pick list, a details panel, SegmentedList's tiles. A `connected` list has its line instead of hairlines. */
+  grouped?: boolean;
+  /** Hairlines between the rows: `inset` (from the text, M3's inset divider) or `full`. Default: inset in a grouped
+   *  list, else none. */
   dividers?: ListDividers;
   /** A line joins the rows' leading tiles (an activity history); replaces `dividers`. */
   connected?: boolean;
@@ -43,10 +48,11 @@ function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
   rows[next].focus();
 }
 
-// LM3 §13 — an M3 list. Several Lists in one card are its sections: a hairline between them when they have dividers,
-// space otherwise.
+// LM3 §13 — the kit's list: One UI's grouped list by default (List.module.css), M3's rows in it. Several Lists in one
+// card are its sections: a hairline between them when they have dividers, space otherwise.
 export function List({
   children,
+  grouped: groupedProp = true,
   dividers: dividersProp,
   connected,
   subheader,
@@ -57,10 +63,16 @@ export function List({
   ...aria
 }: ListProps) {
   const id = useId();
-  const dividers = connected ? undefined : dividersProp;
+  const grouped = groupedProp;
+  const dividers = connected ? undefined : (dividersProp ?? (grouped ? 'inset' : undefined));
   const context = useMemo(() => ({ size, dividers }), [size, dividers]);
   const subheaderId = subheader && !aria['aria-label'] ? `${id}-subheader` : undefined;
-  const common = { 'data-size': size, 'data-dividers': dividers, 'data-connected': connected || undefined };
+  const common = {
+    'data-size': size,
+    'data-dividers': dividers,
+    'data-connected': connected || undefined,
+    'data-grouped': grouped || undefined,
+  };
   const list = (
     <ul
       ref={ref}

@@ -1,1 +1,1 @@
-export * from './TableScroll';
+export { TableScroll } from './TableScroll';

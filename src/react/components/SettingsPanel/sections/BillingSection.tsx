@@ -1,6 +1,5 @@
-import { CreditCard } from 'lucide-react';
-
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { CreditCardIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
 
@@ -12,12 +11,14 @@ export function BillingSection() {
   const t = useT();
   const { selectedOrg } = useOrg();
   if (!selectedOrg) {
-    return <EmptyState icon={CreditCard} title={t('people.noOrgTitle')} description={t('settings.selectOrgBilling')} />;
+    return (
+      <EmptyState icon={CreditCardIcon} title={t('people.noOrgTitle')} description={t('settings.selectOrgBilling')} />
+    );
   }
   return (
     <SettingsGroup>
       <ListItem
-        leading={<CreditCard />}
+        leading={<CreditCardIcon />}
         headline={t('org.plan')}
         supportingText={selectedOrg.planName || t('billing.none')}
         wrapText

@@ -1,5 +1,7 @@
-/* LM3 §13 — M3 lists (List, ListItem) and the option lists built from the same rows. The size scale runs from dense
-   (xs) to comfortable (xl), 8px a step: md is M3's 56px row, sm the 48px menu item that option lists share. */
+/* LM3 §13 — M3 Expressive's lists (List, ListItem; Compose Material 3's ListTokens) and the option lists built from
+   the same rows. The size scale runs from dense (xs) to comfortable (xl), 8px a step: md is M3's 56px row, sm the 48px
+   menu item that option lists share; 12px between a row's parts and 20px icons from sm to lg (M3 Expressive's
+   ItemBetweenSpace and icon size). */
 
 /* ─── Size scale: on the list, its section and every row; `.scope` carries it to an option list's group labels ─── */
 
@@ -12,13 +14,13 @@
   --li-h2: 4.5rem;
   --li-h3: 5.5rem;
   --li-px: 1rem;
-  --li-gap: 1rem;
+  --li-gap: 0.75rem;
   --li-fz: var(--mantine-font-size-md);
   --li-lh: 1.5rem;
   --li-sfz: var(--mantine-font-size-sm);
   --li-slh: 1.25rem;
   --li-tfz: var(--mantine-font-size-xs);
-  --li-icon: 1.5rem;
+  --li-icon: 1.25rem;
   --li-avatar: 2.5rem;
   --li-image: 3.5rem;
   --li-video: 4rem;
@@ -75,18 +77,24 @@
   --li-h2: 5.5rem;
   --li-h3: 6.5rem;
   --li-px: 1.5rem;
-  --li-gap: 1.25rem;
+  --li-gap: 1rem;
   --li-fz: var(--mantine-font-size-lg);
   --li-lh: 1.625rem;
   --li-sfz: var(--mantine-font-size-md);
   --li-slh: 1.375rem;
   --li-tfz: var(--mantine-font-size-sm);
-  --li-icon: 1.625rem;
+  --li-icon: 1.5rem;
   --li-avatar: 3rem;
   --li-image: 4rem;
   --li-video: 4.5rem;
   --li-sub-h: 3.5rem;
   --li-sub-fz: var(--mantine-font-size-md);
+}
+
+/* In a dialog's list (DialogList) the rows run edge to edge with their content on the dialog's own 24px inset, lined up
+   with its title, fields and actions (LM3 §20, one inset per surface) */
+:global([data-dialog-list]) :is(.section, .list, .item, .row) {
+  --li-px: var(--mantine-spacing-lg);
 }
 
 /* ─── List, sections, subheader, dividers ─── */
@@ -103,7 +111,7 @@
 }
 .section[data-dividers] + .section[data-dividers] {
   margin-top: 0;
-  border-top: 1px solid var(--m3-outline-variant);
+  border-top: var(--m3-hairline);
 }
 
 /* M3 list subheader, lined up with the rows' text. Doubled class: as an option group's label it shares its element with
@@ -127,6 +135,9 @@
 
 .item {
   --li-lead: calc(0px - var(--li-gap));
+  /* M3 Expressive's 10px above and below a list's row (ItemTopSpace, ItemBottomSpace); option rows keep 8px */
+  --li-py: 0.625rem;
+  --li-py3: 0.625rem;
   position: relative;
 }
 .item[data-leading='icon'],
@@ -150,12 +161,21 @@
   position: absolute;
   z-index: 1;
   top: 0;
-  inset-inline: var(--li-divider-start, 0px) 0;
-  border-top: 1px solid var(--m3-outline-variant);
+  inset-inline: var(--li-divider-start, 0px) var(--li-divider-end, 0px);
+  border-top: var(--m3-hairline);
   pointer-events: none;
 }
 .list[data-dividers='inset'] > .item {
   --li-divider-start: calc(var(--li-px) + var(--li-lead) + var(--li-gap));
+}
+/* A row to reorder leads with its grip, then its avatar (a `control` lead holding both, RowDragHandle): the line starts
+   at the words, after both */
+.list[data-dividers='inset'] > .item:has(.leading[data-type='control'] > [data-row-drag-handle] + *) {
+  --li-divider-start: calc(var(--li-px) + var(--m3-control-sm) + 2 * var(--li-gap) + var(--li-avatar));
+}
+/* Its grip is M3's 40px icon button, so the row keeps M3's one-line 56px as with a 40px avatar: 8px above and below */
+.item:has(.leading[data-type='control'] > [data-row-drag-handle]) {
+  --li-py: 0.5rem;
 }
 
 /* ─── Row ─── */
@@ -174,7 +194,7 @@
      padding above and below, so rows whose text sets the height shrink too */
   min-height: calc(var(--li-h1) - var(--li-density, 0px));
   margin: 0;
-  padding: calc(0.5rem - var(--li-density, 0px) / 2) var(--li-px);
+  padding: calc(var(--li-py, 0.5rem) - var(--li-density, 0px) / 2) var(--li-px);
   border: 0;
   border-radius: 0;
   background-color: var(--li-bg);
@@ -183,7 +203,10 @@
   font-weight: 500;
   text-align: start;
   text-decoration: none;
-  transition: background-color 150ms linear;
+  /* Colors on M3 Expressive's default effects spring, as Compose's list item */
+  transition:
+    background-color var(--m3-spring-default-effects-duration) var(--m3-spring-default-effects),
+    color var(--m3-spring-default-effects-duration) var(--m3-spring-default-effects);
 }
 .row[data-lines='2'] {
   min-height: calc(var(--li-h2) - var(--li-density, 0px));
@@ -192,13 +215,14 @@
 .row[data-lines='3'] {
   align-items: flex-start;
   min-height: calc(var(--li-h3) - var(--li-density, 0px));
-  padding-block: calc(0.75rem - var(--li-density, 0px) / 2);
+  padding-block: calc(var(--li-py3, 0.75rem) - var(--li-density, 0px) / 2);
 }
 
+/* Selected: the secondary container, every line and icon in its content color (M3 Expressive's ItemSelected*) */
 .row[data-selected] {
   --li-bg: var(--m3-secondary-container);
   --li-on: var(--m3-on-secondary-container);
-  --li-on-variant: color-mix(in srgb, var(--m3-on-secondary-container) 78%, var(--m3-secondary-container));
+  --li-on-variant: var(--m3-on-secondary-container);
 }
 
 .row:is([data-interactive], [data-pressable]):not([data-disabled]) {
@@ -222,8 +246,84 @@
 
 /* The focus ring sits inside the row, so a card's or a list's edge never cuts it */
 .row.row:focus-visible {
-  outline: 2px solid var(--mantine-primary-color-filled);
+  outline: 2px solid var(--m3-indicator);
   outline-offset: -2px;
+}
+
+/* M3 Expressive's list item shapes (ListTokens), on a list's rows: 4px corners at rest, 12px hovered, 16px pressed,
+   focused or selected (hovered too) — the corners morph on the fast spatial spring (it overshoots a little), the colors
+   on the default effects spring. The ripple's clip takes the same corners. A group that holds the rows in a container
+   of its own keeps its ends' corners (--li-corner-top, --li-corner-bottom: SegmentedList). */
+.item > .row[data-size] {
+  --li-corner: var(--mantine-radius-xs);
+  border-radius: var(--li-corner-top, var(--li-corner)) var(--li-corner-top, var(--li-corner))
+    var(--li-corner-bottom, var(--li-corner)) var(--li-corner-bottom, var(--li-corner));
+  transition:
+    border-radius var(--m3-spring-fast-spatial-duration) var(--m3-spring-fast-spatial),
+    background-color var(--m3-spring-default-effects-duration) var(--m3-spring-default-effects),
+    color var(--m3-spring-default-effects-duration) var(--m3-spring-default-effects);
+}
+@media (hover: hover) {
+  .item > .row[data-size]:is([data-interactive], [data-pressable]):not([data-disabled], [data-selected]):hover {
+    --li-corner: var(--mantine-radius-md);
+  }
+}
+.item > .row[data-size][data-selected],
+.item > .row[data-size][data-interactive]:not([data-disabled]):is(:active, :focus-visible),
+.item
+  > .row[data-size][data-pressable]:not([data-disabled]):active:not(
+    :has(:is(a, button, input, label, [role='button'], [role='checkbox'], [data-row-controls]):active)
+  ) {
+  --li-corner: var(--mantine-radius-lg);
+}
+
+/* One UI's grouped list, the List's own look (`grouped`, the default; yourlab's settings lists, Samsung's): its rows in one
+   container with the cards' corners (12px), set off by its tone with no edge — the surface on the page, the panel's
+   grey on the panel layout (--page-group-tone), the secondary (--m3-dialog-tile) in a dialog or a sheet;
+   the rows have no tone or corners of their own and are parted by hairlines from where their words start to 16px
+   before the end (inset dividers); the container clips their state layers and ripple to its corners. A subheader
+   stays above it. */
+.list[data-grouped] {
+  --li-group-bg: var(--page-group-tone, var(--m3-surface));
+  --li-divider-end: var(--mantine-spacing-md);
+  overflow: hidden;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--li-group-bg);
+}
+:global(.mantine-Modal-content) .list[data-grouped] {
+  --li-group-bg: var(--m3-dialog-tile);
+}
+:global(.mantine-Drawer-content) .list[data-grouped] {
+  --li-group-bg: var(--m3-dialog-tile);
+}
+.list[data-grouped] > .item {
+  --fl-bg: var(--li-group-bg);
+}
+.list[data-grouped] > .item > .row[data-size] {
+  border-radius: 0;
+}
+
+/* A list in a card keeps 4px clear of the card's edge, so a hovered or selected row is a tile of its own inside the
+   card, with M3 Expressive's corners all round, never a band fused to the card's edge. Not in a dialog or a drawer,
+   where the list sits straight on the surface, lined up with the title. */
+:global(.mantine-Paper-root:not(.mantine-Modal-content, .mantine-Drawer-content)) .section {
+  padding: 4px;
+}
+
+/* Dragged to reorder (useRowDrag, which lifts the item as a tile — RowDrag.module.css): its content in the tertiary
+   container's color (M3 Expressive's ReorderListTokens); its line steps away with it */
+.item[data-dragging] > .row[data-size] {
+  --li-on: var(--m3-on-tertiary-container);
+  --li-on-variant: var(--m3-on-tertiary-container);
+}
+.list[data-dividers] > .item[data-dragging]::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item > .row[data-size] {
+    transition: none;
+  }
 }
 
 .row[data-disabled] {
@@ -257,7 +357,7 @@
   min-width: var(--li-icon);
 }
 
-/* Lucide icons take the slot's size whatever size they were drawn at */
+/* The kit's icons take the slot's size whatever size they were drawn at */
 :is(.leading[data-type='icon'], .trailing) > svg {
   width: var(--li-icon);
   height: var(--li-icon);
@@ -279,6 +379,13 @@
   height: 50%;
 }
 
+/* In a selected row a tonal circle would match the row (both the secondary container): it takes the row's content
+   color instead, its glyph the row's tone, so it still stands out */
+.row[data-selected] .leading > :global(.mantine-ThemeIcon-root[data-variant='light']) {
+  background: var(--li-on);
+  color: var(--li-bg);
+}
+
 /* Thumbnails: the container tone shows while the picture loads */
 .leading:is([data-type='image'], [data-type='video']) {
   overflow: hidden;
@@ -298,6 +405,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* An option list's scroll box (ComboOptions, MultiComboboxOptions): its content takes the box's width. Mantine sizes an
+   autosize scroll area's content to its widest line (min-content), so a long option ran past the list's edge instead of
+   ending in "…" (the full name then shows in its tooltip). Twice, to outrank Mantine's autosize rule. */
+.scrollContent.scrollContent {
+  min-width: 100%;
 }
 
 /* ─── Text ─── */
@@ -348,11 +462,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Trailing text at the supporting text's size (14px at md), so a role or a count reads beside the headline — not
+   M3's 11px label, which reads too small next to it */
 .trailingText {
   flex-shrink: 0;
   color: var(--li-on-variant);
-  font-size: var(--li-tfz);
-  line-height: 1rem;
+  font-size: var(--li-sfz);
+  line-height: var(--li-slh);
   white-space: nowrap;
 }
 

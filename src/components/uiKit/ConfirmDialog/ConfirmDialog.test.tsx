@@ -1,20 +1,18 @@
-import { Trash2 } from 'lucide-react';
-
-import { UnsavedChangesDialog } from '@/components/uiKit/UnsavedChangesDialog';
-import { render, screen, userEvent, waitFor, within } from '@/test/index';
+import { DeleteIcon } from '@/components/uiKit/Icon';
+import { render, screen, userEvent, waitFor, within } from '@/test';
 
 import { ConfirmDialog } from './ConfirmDialog';
 
-type Props = Parameters<typeof ConfirmDialog>[0];
+type ConfirmDialogProps = Parameters<typeof ConfirmDialog>[0];
 
-const dialog = (props: Partial<Props> = {}, handlers = { onClose: vi.fn(), onConfirm: vi.fn() }) => (
+const dialog = (props: Partial<ConfirmDialogProps> = {}, handlers = { onClose: vi.fn(), onConfirm: vi.fn() }) => (
   <ConfirmDialog opened title="Delete order?" description="This cannot be undone." {...handlers} {...props} />
 );
 
-const setup = (props: Partial<Props> = {}) => {
+const setup = (props: Partial<ConfirmDialogProps> = {}) => {
   const handlers = { onClose: vi.fn(), onConfirm: vi.fn() };
   const { rerender } = render(dialog(props, handlers));
-  return { ...handlers, rerender: (next: Partial<Props>) => rerender(dialog(next, handlers)) };
+  return { ...handlers, rerender: (next: Partial<ConfirmDialogProps>) => rerender(dialog(next, handlers)) };
 };
 
 // The scrim behind the dialog — it has no role or name to find it by
@@ -49,7 +47,7 @@ describe('ConfirmDialog', () => {
 
   // The modal header: a start-aligned title with the icon as a tonal tile before it; the tile is decoration
   it('with an icon, shows it as a tile before a start-aligned title and is still named by the title alone', () => {
-    setup({ icon: Trash2 });
+    setup({ icon: DeleteIcon });
     const dialogEl = screen.getByRole('dialog', { name: 'Delete order?' });
     const title = dialogEl.querySelector<HTMLElement>('.mantine-Modal-title')!;
 
@@ -122,20 +120,5 @@ describe('ConfirmDialog', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Acme Inc');
     expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
-  });
-});
-
-describe('UnsavedChangesDialog', () => {
-  it('stays or leaves', async () => {
-    const onStay = vi.fn();
-    const onLeave = vi.fn();
-    render(<UnsavedChangesDialog opened onStay={onStay} onLeave={onLeave} description="3 rows will be lost." />);
-
-    expect(screen.getByRole('dialog', { name: 'Leave without saving?' })).toHaveTextContent('3 rows will be lost.');
-    await userEvent.click(screen.getByRole('button', { name: 'Stay' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
-
-    expect(onStay).toHaveBeenCalledOnce();
-    expect(onLeave).toHaveBeenCalledOnce();
   });
 });

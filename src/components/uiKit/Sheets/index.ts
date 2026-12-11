@@ -1,2 +1,2 @@
-export * from './BottomSheet';
-export * from './SideSheet';
+export { BottomSheet } from './BottomSheet';
+export { SideSheet } from './SideSheet';

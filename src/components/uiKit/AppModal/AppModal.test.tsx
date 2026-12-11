@@ -1,7 +1,7 @@
 import { Button } from '@mantine/core';
 
 import { useScreen } from '@/hooks/useScreen';
-import { render, screen, userEvent, within } from '@/test/index';
+import { render, screen, userEvent, within } from '@/test';
 
 import { AppModal, type AppModalAction } from './AppModal';
 
@@ -68,13 +68,29 @@ describe('AppModal', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('keeps Cancel from closing while the main action runs', () => {
+  it('keeps Cancel, the ✕ and Esc from closing while the main action runs', async () => {
+    const onClose = vi.fn();
     render(
-      <AppModal opened onClose={vi.fn()} title="New member" mainAction={{ label: 'Save', loading: true }}>
+      <AppModal opened onClose={onClose} title="New member" mainAction={{ label: 'Save', loading: true }}>
         Email
       </AppModal>,
     );
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeDisabled();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('cannot be closed while busy', async () => {
+    const onClose = vi.fn();
+    render(
+      <AppModal opened onClose={onClose} title="Crop image" busy>
+        Image
+      </AppModal>,
+    );
+    expect(screen.getByRole('button', { name: 'Close' })).toBeDisabled();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   describe('on phones (full screen)', () => {
@@ -98,6 +114,18 @@ describe('AppModal', () => {
       const body = within(dialog.querySelector<HTMLElement>('.mantine-Modal-body')!);
 
       expect(names(body.getAllByRole('button'))).toEqual(['Save as draft']);
+    });
+
+    it('keeps its ✕ and Esc from closing while busy', async () => {
+      const onClose = vi.fn();
+      render(
+        <AppModal opened onClose={onClose} title="Crop image" busy>
+          Image
+        </AppModal>,
+      );
+      expect(screen.getByRole('button', { name: 'Close' })).toBeDisabled();
+      await userEvent.keyboard('{Escape}');
+      expect(onClose).not.toHaveBeenCalled();
     });
 
     it('has no bottom row with just the main action', () => {

@@ -1,6 +1,6 @@
 import { Table } from '@mantine/core';
 
-import { render, screen } from '@/test/index';
+import { render, screen } from '@/test';
 
 import { TableSkeleton } from './TableSkeleton';
 

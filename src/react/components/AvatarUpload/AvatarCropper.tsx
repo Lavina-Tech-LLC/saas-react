@@ -1,6 +1,7 @@
 import { Badge, Box, Group, Slider, Stack } from '@mantine/core';
-import { ZoomIn, ZoomOut } from 'lucide-react';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react';
+
+import { ZoomInIcon, ZoomOutIcon } from '@/components/uiKit/Icon';
 
 import { useT } from '../../context';
 import { CANVAS_SIZE, drawPreview, exportCrop, type CropState } from './cropCanvas';
@@ -82,7 +83,7 @@ export const AvatarCropper = forwardRef<AvatarCropperHandle, { file: File }>(fun
         </Badge>
       </Box>
       <Group w="100%" maw={280} gap="xs" wrap="nowrap">
-        <ZoomOut size={16} />
+        <ZoomOutIcon size={16} />
         <Slider
           flex={1}
           min={1}
@@ -93,7 +94,7 @@ export const AvatarCropper = forwardRef<AvatarCropperHandle, { file: File }>(fun
           label={null}
           aria-label={t('avatar.zoom')}
         />
-        <ZoomIn size={16} />
+        <ZoomInIcon size={16} />
       </Group>
     </Stack>
   );

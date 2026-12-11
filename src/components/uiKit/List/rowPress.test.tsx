@@ -2,7 +2,7 @@ import { Button, Checkbox, Modal, Table } from '@mantine/core';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { fireEvent, render, screen, userEvent } from '@/test/index';
+import { fireEvent, render, screen, userEvent } from '@/test';
 
 import { rowPressProps } from './rowPress';
 

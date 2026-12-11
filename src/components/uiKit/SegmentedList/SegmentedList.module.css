@@ -1,37 +1,51 @@
-/* LM3 §13 — M3 Expressive's separated list. Inside a sheet or dialog, whose surface is the card tone already, tiles
-   step up to the highest container so they still read (a page-like full-screen window in the page tone sets
-   --segment-dialog-bg back to the card tone). Each tile clips its row's state layers to its corners and gives
-   a labelled field in it its notch color (--fl-bg); a tile lifted to reorder (useRowDrag) is rounded all round. */
+/* LM3 §13 — M3 Expressive's segmented list (Compose's SegmentedListItem; ListTokens): every row its own tile in the
+   surface tone, 2px apart (SegmentedGap), with no hairlines — the group's top and bottom corners M3's large corner
+   (16px, ListTokens.ContainerShape), every corner between rows the extra-small one (4px); hovered, a tile's corners
+   grow to 12px and pressed, focused or selected to 16px (List.module.css), on the fast spatial spring. The tone is
+   white on the page, or the one a white surface names (--page-group-tone: the shell's panel). No edges or hairlines —
+   M3 Expressive's lists have none; the tiles part by their tone and the 2px between them. Inside a dialog or a sheet it takes the dialog's tile tone (--m3-dialog-tile:
+   the secondary of the two backgrounds, on the primary dialog) (a page-like full-screen window
+   in the page tone sets --segment-dialog-bg back to the card tone). A labelled field in a row gets its notch color
+   (--fl-bg); a row lifted to reorder (useRowDrag) is a rounded tile of its own, in the tertiary container. */
 .group {
-  --segment-bg: var(--m3-surface);
-  --segment-radius: 4px;
-  --segment-end-radius: 20px;
+  --segment-bg: var(--page-group-tone, var(--m3-surface));
+  --segment-radius: var(--mantine-radius-lg);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-:global(:is(.mantine-Modal-content, .mantine-Drawer-content)) .group {
-  --segment-bg: var(--segment-dialog-bg, var(--m3-surface-container-highest));
+/* Each row its own tile in the group's tone (the selected row keeps List's secondary container) */
+.group > li > [data-size]:not([data-selected]) {
+  background-color: var(--segment-bg);
+}
+
+:global(.mantine-Modal-content) .group {
+  --segment-bg: var(--segment-dialog-bg, var(--m3-dialog-tile));
+}
+
+:global(.mantine-Drawer-content) .group {
+  --segment-bg: var(--segment-dialog-bg, var(--m3-dialog-tile));
 }
 
 .group > li {
   --fl-bg: var(--segment-bg);
-  overflow: hidden;
-  border-radius: var(--segment-radius);
-  background-color: var(--segment-bg);
 }
 
+/* The group's ends keep its large corner in every state (Compose's segmentedShapes); the corners between rows morph */
 .group > li:first-child {
-  border-start-start-radius: var(--segment-end-radius);
-  border-start-end-radius: var(--segment-end-radius);
+  --li-corner-top: var(--segment-radius);
 }
-
 .group > li:last-child {
-  border-end-start-radius: var(--segment-end-radius);
-  border-end-end-radius: var(--segment-end-radius);
+  --li-corner-bottom: var(--segment-radius);
 }
 
-.group > li[data-dragging] {
-  border-radius: var(--segment-end-radius);
+/* SegmentedListIcon: the circle fills the row's avatar slot; the glyph is half of it (20px of 40, 16 of 32) */
+.icon {
+  flex-shrink: 0;
+}
+
+.glyph {
+  width: 50%;
+  height: 50%;
 }

@@ -10,7 +10,7 @@
 ### Principles
 
 1. **One way to do each thing.** Every need has exactly one answer in the lookup table below. If two pieces could fit, the table says which.
-2. **The kit before custom code.** If `components/uiKit/` has it, use it; if it is missing and reusable, add it to the kit — never build it once inside a page.
+2. **The kit before custom code.** If `components/uiKit/` has it, use it; if it is missing and reusable, add it to the kit in LStudio (§31) — in a project, where the kit is LStudio's copy, put it in the app's own `components/shared/` and suggest it for the kit — never build it once inside a page.
 3. **The theme decides the look.** Never pass a prop or a style the theme already sets. A screen composes components; it does not style them.
 4. **Material 3 on Mantine.** M3 gives the behavior, the shape scale and the sizes (40px controls, 44px text fields, 56px list rows); Mantine gives the components and their `size` props, so every size xs–xl still works. Text fields are the M3 outlined text field (4px corners, notched label, states — §18).
 5. **Readable in both themes, usable with a keyboard.** Every choice works in light and dark, meets contrast, and has a label.
@@ -35,7 +35,9 @@ Every component entry below starts with its layer.
 | Page width for details / docs | `PageLayout withContainer` (1280px) | L3 | 11 |
 | The page's main action ("New order") | `PageLayout fab` | L3 | 11 |
 | Other page actions (Export, Refresh) | `PageLayout overflowActions` | L3 | 11 |
-| Select items and act on them | checkboxes on the rows (a table's checkbox column, a list's leading or trailing checkbox) + `TableSelectionBar` — in the page footer when the page has one, else above the table or list; the page header never changes | L3 | 14 |
+| Select items and act on them | checkboxes on the rows (a table's checkbox column, a list's leading or trailing checkbox) + `TableSelectionBar` — in the page footer when the page has one, else above the table or list; the page header changes only in the panel layout, where the bar takes the title row | L3 | 14 |
+| An item's preview beside its list (desktop) | `PageLayout aside` — in the panel layout; elsewhere the item's own page | L3 | 11 |
+| A page's sections as tabs | `PageLayout tabs` / `ScrollerTabs pageTabs` (`FormTabs` by default) — the row under the header | L3 | 26 |
 | Search on a list page | `SearchBar` (or `SearchInput`) in `PageLayout search` | L3 | 18 |
 | Filters | `FilterGroup` in `PageLayout filters` (+ `ColumnsMenu` at its end) | L3 | 17 |
 | A period / date filter | `FilterGroup` date field (`compact`, `presetLabels`) | L3 | 17 |
@@ -50,6 +52,7 @@ Every component entry below starts with its layer.
 | A timestamp in a table | `RelativeTime` | L3 | 14 |
 | Editable number in a table | `DraftNumberInput` | L3 | 14 |
 | KPIs | `StatCard` in a `SimpleGrid` | L3 | 15 |
+| A countdown or a running timer | `SplitFlapTimer` | L3 | 15 |
 | A chart | `@mantine/charts` in a chart card + `ChartLegend` | L1 + L3 | 16 |
 | A status | `StatusBadge` + `defineStatuses` | L3 | 22 |
 | Something new behind a destination or an icon | `NavBadge` | L3 | 22 |
@@ -68,10 +71,12 @@ Every component entry below starts with its layer.
 | A labeled button that turns into an icon on small screens | `AdaptiveButton` | L3 | 21 |
 | A main action with related actions | `SplitButton` | L3 | 21 |
 | A few related actions side by side; a toggle set | `ButtonGroup` | L3 | 21 |
+| The screen's one floating main action | `Fab`, `ExtendedFab` | L3 | 21 |
 | The main action opening a few related ones (phones) | `FabMenu` | L3 | 21 |
+| The language or the theme outside the profile menu | `LanguageMenu`, `ThemeMenu` | L3 | 21 |
 | An explanation behind a control | `RichTooltip` | L3 | 21 |
 | Switch between 2–5 views | Mantine `SegmentedControl` | L2 | 21 |
-| A list page's views with counts (All / My tasks / New) | `ScrollerTabs` with `count`, under the filters | L3 | 26 |
+| A list page's views with counts (All / My tasks / New) | `ScrollerTabs` with `count` in `PageLayout tabs`, under the header and above the filters | L3 | 26 |
 | A few on/off choices inside content | Mantine `Chip` | L2 | 21 |
 | A menu of actions | Mantine `Menu` | L2 | 21 |
 | Switch between page sections | `ScrollerTabs` | L3 | 26 |
@@ -84,6 +89,7 @@ Every component entry below starts with its layer.
 | "Saved", "Deleted" (with Undo) | `snackbar()` / `notifications.show` | L2 | 23 |
 | A message about this page | `AppAlert` | L3 | 24 |
 | A message about the whole account | `AnnouncementBar` in the app shell | L3 | 24 |
+| Several account alerts at the panel layout's sidebar foot | `AnnouncementStack` | L3 | 24 |
 | Nothing to show | `EmptyState` | L3 | 24 |
 | Page loading / page error | `PageLayout loading` / `error` (+ `usePageFeedback`) | L3 | 24 |
 | Progress of a job (upload, import, sync) | `LinearProgress` · `CircularProgress` (`value`, or none while unknown) | L3 | 24 |
@@ -91,8 +97,14 @@ Every component entry below starts with its layer.
 | A settings page | `SettingsGroup` + `SettingsRow` | L3 | 13 |
 | A long or open-ended list of one kind (people, files, templates, a pick list, search results) | `List` + `ListItem` | L3 | 13 |
 | A short group of separate items (accounts, keys, channels), choices, a short list to reorder | `SegmentedList` | L3 | 13 |
-| A card | Mantine `Paper` | L2 | 13 |
+| A card around content, a form, a table or a chart | Mantine `Paper` | L2 | 13 |
+| A content card: a picture, a title, text, actions (an event, an article, a product) | `AppCard` | L3 | 13 |
+| A row of pictures to browse, each opening something (places, products, collections) | `Carousel` + `CarouselItem` | L3 | 13 |
 | Pictures by day, with a viewer | `MediaGrid` + `MediaViewer` | L3 | 13 |
+| A few pictures of one thing, one at a time | `ImageViewer` | L3 | 13 |
+| A public page's top bar, rail, drawer, trail or foot | `Header`, `NavigationRail`, `NavDrawer`, `Breadcrumbs`, `Footer` | L3 | 12 |
+| A library of uploaded images: sizes, where each is used, deleting the unused | `MediaCardGrid` + `MediaViewer` | L3 | 13 |
+| A few actions floating over the screen (the phones' selection actions), or a bar of tools at the bottom | `FloatingToolbar` / `DockedToolbar` | L3 | 11 |
 | Items that open in place to show more (a run's steps, a payload, FAQ answers) | `AppAccordion` + `AppAccordionItem` | L3 | 13 |
 | Navigation | `navSections.ts` → `AppSidebar` / `NavRail` / `NavigationBar` | L3 | 12 |
 | The logo | `BrandLogo` | L3 | 28 |
@@ -112,7 +124,7 @@ Every entry has the same fields, in this order:
 - **In code, don't** — the mistakes that only show in the code (a prop the theme sets, a raw Mantine piece).
 - **Content** — how to word it (§30 has the general rules).
 - **A11y** — role, keyboard, labels.
-- **Demo** — the section on the boilerplate template's Components page (`/showcase/components`, searchable with `?q=`) headed by the component's code name as it is imported (`TimeField`, `SaveBar, useSaveBar`): one tab per group — Material 3's (Actions, Inputs, Selection, Lists & cards, Status & progress, Overlays, Navigation) and the kit's own (Forms, Tables & data, Messages) — every kit component its own section (`KitSection`) — its name, one card, a few examples. The media grid and viewer have a page of their own, Gallery (`/showcase/gallery`). Projects leave the showcase out.
+- **Demo** — the section on the boilerplate template's Components page (`/showcase/components`, searchable with `?q=`) headed by the component's code name as it is imported (`TimeField`, `SaveBar, useSaveBar`). The page shows one group at a time — Material 3's (Actions, Inputs, Selection, Lists & cards, Status & progress, Overlays, Navigation) and the kit's own (Forms, Tables & data, Messages): with the desktop sidebar open the groups are the Components page's sub-pages in the sidebar (`NavChild.search`, `?tab=`, §12); on the rail and on phones they are tabs above the page. Every kit component is its own section (`KitSection`) — its name, one card showing it once, in its telling state, with variants only where the look differs; the LM3 website's `/kit` shows the same components, in the same order, with the same instances, under these same headings. The media grid and viewer have a page of their own, Gallery (`/showcase/gallery`). Projects leave the showcase out.
 
 Every project is created from the boilerplate template and gets the same code: the theme in `src/styles/`, the kit in `src/components/uiKit/` (one folder per component), the shell in `src/components/shared/layout/`. This document describes that code and never copies it — it says what to use and why. Code comments cite sections as `LM3 §N`; section numbers are stable.
 

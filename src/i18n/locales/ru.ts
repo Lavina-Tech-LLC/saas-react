@@ -14,6 +14,9 @@ export const ru: Dictionary = {
   'common.moreActionsFor': 'Другие действия: {name}',
   'common.tableContent': 'Содержимое таблицы',
   'common.typeToConfirm': 'Введите {text} для подтверждения',
+  'common.expandSheet': 'Развернуть панель',
+  'common.scrollStart': 'Прокрутить влево',
+  'common.scrollEnd': 'Прокрутить вправо',
 
   'signIn.title': 'Вход в аккаунт',
   'signUp.title': 'Создание аккаунта',

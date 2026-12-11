@@ -1,13 +1,14 @@
 import { Group, Paper, Table } from '@mantine/core';
-import { Pencil, UserMinus } from 'lucide-react';
 
 import { CellText } from '@/components/uiKit/CellText';
+import { EditIcon } from '@/components/uiKit/Icon';
 import { ACTION_COLOR, TableActions } from '@/components/uiKit/TableActions';
 import { TableScroll } from '@/components/uiKit/TableScroll';
 
 import type { Member } from '../../../../../auth/types';
 import { useT } from '../../../../context';
 import { RoleBadge } from '../../../ui/RoleBadge';
+import { PersonRemoveIcon } from '../../../ui/symbols';
 import { FLAT_CARD } from '../../flatCard';
 
 interface MembersTableProps {
@@ -57,14 +58,14 @@ export function MembersTable({ members, onEdit, onRemove }: MembersTableProps) {
                           {
                             key: 'roles',
                             label: t('people.editRole'),
-                            icon: Pencil,
+                            icon: EditIcon,
                             color: ACTION_COLOR.edit,
                             onClick: () => onEdit(member),
                           },
                           {
                             key: 'remove',
                             label: t('people.removeMember'),
-                            icon: UserMinus,
+                            icon: PersonRemoveIcon,
                             destructive: true,
                             onClick: () => onRemove(member),
                           },

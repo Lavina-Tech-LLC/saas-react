@@ -1,4 +1,10 @@
-import { createTheme, DEFAULT_THEME, MantineProvider } from '@mantine/core';
+import {
+  createTheme,
+  DEFAULT_THEME,
+  defaultVariantColorsResolver,
+  MantineProvider,
+  type VariantColorsResolver,
+} from '@mantine/core';
 import { render as rtlRender } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
@@ -101,8 +107,30 @@ function saasTree(ui: ReactNode, options: SaaSTestOptions, client: SaaSSupport) 
 }
 
 // The kit's own tests (copied from the boilerplate): its components under Mantine, outside a SaaSProvider. The LM3
-// theme lives in the host app; like it, the primary color is named `brand` (the kit's ACTION_COLOR uses the name).
-const HOST_LIKE = createTheme({ primaryColor: 'brand', colors: { brand: DEFAULT_THEME.colors.blue } });
+// theme lives in the host app; this stands in for the parts of it the kit's tests read, with the answers LStudio's
+// theme gives: the primary color named `brand` (the kit's ACTION_COLOR uses the name), the brand's filled in M3's
+// primary, ThemeIcon's `tile` in the tonal colors (styles/theme.ts) and the sheets' tone and title
+// (styles/themeOverlays.ts).
+const hostResolver: VariantColorsResolver = (input) => {
+  if (input.variant === 'tile') return defaultVariantColorsResolver({ ...input, variant: 'light' });
+  const colors = defaultVariantColorsResolver(input);
+  const brand = input.variant === 'filled' && (input.color === undefined || input.color === 'brand');
+  return brand ? { ...colors, background: 'var(--m3-primary)', color: 'var(--m3-on-primary)' } : colors;
+};
+const SHEET = 'var(--m3-dialog)';
+const HOST_LIKE = createTheme({
+  primaryColor: 'brand',
+  colors: { brand: DEFAULT_THEME.colors.blue },
+  variantColorResolver: hostResolver,
+  components: {
+    Drawer: {
+      styles: {
+        title: { fontWeight: 400, fontSize: '1.375rem', color: 'var(--m3-on-surface-variant)' },
+        content: { backgroundColor: SHEET, '--fl-bg': SHEET },
+      },
+    },
+  },
+});
 function MantineOnly({ children }: { children: ReactNode }) {
   return (
     <MantineProvider theme={HOST_LIKE} env="test">

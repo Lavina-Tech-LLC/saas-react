@@ -1,5 +1,7 @@
 import { Skeleton, Table } from '@mantine/core';
 
+import classes from './TableSkeleton.module.css';
+
 // Varied bar widths so the placeholder reads like real cells, not a grid of equal blocks
 const WIDTHS = ['70%', '45%', '85%', '55%', '35%', '65%'];
 
@@ -19,7 +21,7 @@ export function TableSkeleton({ columns, rows = 5 }: TableSkeletonProps) {
         <Table.Tr key={r}>
           {Array.from({ length: columns }, (_, c) => (
             <Table.Td key={c}>
-              <Skeleton h={12} radius="xl" w={WIDTHS[(r + c) % WIDTHS.length]} my={6} />
+              <Skeleton h={12} radius="xl" w={WIDTHS[(r + c) % WIDTHS.length]} className={classes.line} />
             </Table.Td>
           ))}
         </Table.Tr>

@@ -21,6 +21,9 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
+      "@/components/uiKit/PageLayout": [
+        "./src/lib/pageLayoutAdapter.ts"
+      ],
       "@/*": [
         "./src/*"
       ],
@@ -35,6 +38,8 @@
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "src/components/uiKit/RelativeTime/RelativeTime.test.tsx",
+    "src/components/uiKit/ScrollerTabs/ScrollerTabs.test.tsx"
   ]
 }

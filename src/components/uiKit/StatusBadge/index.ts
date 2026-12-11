@@ -1,2 +1,3 @@
-export * from './StatusBadge';
-export * from './defineStatuses';
+export { StatusBadge } from './StatusBadge';
+export { defineStatuses } from './defineStatuses';
+export type { StatusStyle } from './defineStatuses';

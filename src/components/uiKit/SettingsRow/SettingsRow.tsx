@@ -1,7 +1,7 @@
 import { ThemeIcon, type MantineColor } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 
+import { ChevronRightIcon, type IconComponent } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 
 import classes from './SettingsRow.module.css';
@@ -13,36 +13,47 @@ export interface SettingsRowAria {
 }
 
 interface SettingsRowProps {
-  /** Leading icon — every row has one, in a tonal circle of `color`. */
-  icon: LucideIcon;
-  /** Icon tint by meaning (LM3 §13); danger rows are always red. Default: the primary color. */
+  /** Leading icon in a tonal circle — one tone for a group (the primary), red for a danger row. */
+  icon: IconComponent;
+  /** Icon tint, only where a row means something else than its group (LM3 §13); danger rows are always red. */
   color?: MantineColor;
   label: string;
-  description?: ReactNode;
-  /** Current value, shown next to the label (below it on phones). */
+  /** The setting's current value: the row's second line, under the label (M3's supporting text). */
   value?: ReactNode;
+  /** What the setting is for, as the second line of a row without a value (a switch, a page to open). */
+  description?: ReactNode;
+  /** The whole row is the button that edits the setting (opens its sheet or dialog), with a chevron at its end. */
+  onClick?: () => void;
   /**
-   * Right-aligned action — one small button or a Switch. As a function it gets the row's label and description ids, so
-   * a Switch is named and described by them: `action={(aria) => <Switch {...aria} />}`.
+   * A control at the row's end instead — a Switch, a menu, an icon button (copy). As a function it gets the row's label
+   * and description ids, so a Switch is named and described by them: `action={(aria) => <Switch {...aria} />}`.
    */
   action?: ReactNode | ((aria: SettingsRowAria) => ReactNode);
+  /** Can't be changed now: the row fades (its `value` or `description` says why). */
+  disabled?: boolean;
   /** Destructive row: red label and icon. */
   danger?: boolean;
 }
 
-// LM3 §13 — one setting in a SettingsGroup, as a list row
-export function SettingsRow({ icon: Icon, color, label, description, value, action, danger }: SettingsRowProps) {
-  const hasValue = value !== undefined;
+// LM3 §13 — one setting in a SettingsGroup as an M3 list row (Android Settings): the icon, the setting's name over its
+// current value, and the row itself as the way to change it (a chevron), or a switch / button at its end
+export function SettingsRow({
+  icon: Icon,
+  color,
+  label,
+  value,
+  description,
+  onClick,
+  action,
+  disabled,
+  danger,
+}: SettingsRowProps) {
   const id = useId();
+  const second = value ?? description;
   const aria: SettingsRowAria = {
     'aria-labelledby': `${id}-label`,
-    'aria-describedby': description ? `${id}-description` : undefined,
+    'aria-describedby': second !== undefined ? `${id}-description` : undefined,
   };
-  const labelText = (
-    <span id={aria['aria-labelledby']} className={classes.label}>
-      {label}
-    </span>
-  );
 
   return (
     <ListItem
@@ -53,20 +64,24 @@ export function SettingsRow({ icon: Icon, color, label, description, value, acti
       }
       leadingType="avatar"
       color={danger ? 'red' : undefined}
-      // A fixed label column lines values up across rows
-      headline={
-        hasValue ? (
-          <span className={classes.columns}>
-            {labelText}
-            <span className={classes.value}>{value}</span>
+      headline={<span id={aria['aria-labelledby']}>{label}</span>}
+      supportingText={
+        second !== undefined && (
+          <span id={aria['aria-describedby']} className={classes.value}>
+            {second}
           </span>
-        ) : (
-          labelText
         )
       }
-      supportingText={description && <span id={aria['aria-describedby']}>{description}</span>}
-      trailing={action && (typeof action === 'function' ? action(aria) : action)}
-      wrapText={hasValue}
+      trailing={
+        action
+          ? typeof action === 'function'
+            ? action(aria)
+            : action
+          : onClick && <ChevronRightIcon className={classes.chevron} aria-hidden />
+      }
+      onClick={action ? undefined : onClick}
+      disabled={disabled}
+      wrapText
     />
   );
 }

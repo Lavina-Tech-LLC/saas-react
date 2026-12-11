@@ -1,0 +1,34 @@
+/* LM3 §24 — the empty state comes in on M3 Expressive's springs: the card rises a little on the default spatial spring
+   as it fades in on the default effects one; its tile grows a beat later on the fast spatial spring, settling with its
+   bounce */
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    animation:
+      empty-rise var(--m3-spring-default-spatial-duration) var(--m3-spring-default-spatial) backwards,
+      empty-fade var(--m3-spring-default-effects-duration) var(--m3-spring-default-effects) backwards;
+  }
+
+  .tile {
+    animation:
+      empty-tile-grow var(--m3-spring-fast-spatial-duration) var(--m3-spring-fast-spatial) 80ms backwards,
+      empty-fade var(--m3-spring-fast-effects-duration) var(--m3-spring-fast-effects) 80ms backwards;
+  }
+}
+
+@keyframes empty-rise {
+  from {
+    translate: 0 8px;
+  }
+}
+
+@keyframes empty-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes empty-tile-grow {
+  from {
+    scale: 0.6;
+  }
+}

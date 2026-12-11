@@ -1,43 +1,61 @@
-import { ActionIcon, Drawer, Group, Text, type DrawerProps } from '@mantine/core';
-import { ArrowLeft } from 'lucide-react';
+import { ActionIcon, Drawer, Group, Text, Tooltip, type DrawerProps } from '@mantine/core';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DialogScroll, OwnScroll } from '@/components/uiKit/AppModal';
+import { ArrowBackIcon } from '@/components/uiKit/Icon';
+import { NoPageTabs } from '@/components/uiKit/ScrollerTabs';
+import { SHEET_MOTION } from '@/styles/overlayMotion';
 
 import classes from './Sheets.module.css';
+import { StandardSideSheet, type StandardSideSheetProps } from './StandardSideSheet';
 
-interface SideSheetProps extends Omit<DrawerProps, 'position' | 'title' | 'size'> {
+interface ModalSideSheetProps extends Omit<DrawerProps, 'position' | 'title' | 'size'> {
   title: string;
   /** Back arrow before the title — for a sheet that opened from another sheet. */
   onBack?: () => void;
   /** Action bar pinned to the bottom, start-aligned (M3): the main action first, then Cancel outlined (variant="default"). */
   actions?: ReactNode;
-  /** Width on wide screens — 400 (M3) by default; phones always get the full width. */
+  /** Its width — 400 (M3) by default, never more than the window less 56px. */
   width?: number;
 }
 
-const SURFACE = 'var(--m3-surface-container-low)';
-// M3 modal side sheet: the surface container low with 16px corners on its open edge (theme radius), a 24px headline
-// small title 24px in, the ✕ at the end; a column of the header, the scroller and the action bar
+// A column of the header, the scroller and the action bar. The look — the surface, the title, the ✕ — is the theme's
+// Drawer (themeOverlays.ts); M3's modal side sheet has its 16px corners only on the edge facing the page, none on the
+// screen's. It slides in from the end edge on the default spatial spring, which carries it a little past its place: a
+// solid shadow of its own color past its outer edge fills the gap (over M3's level 1 shadow), as Compose stretches its
+// sheets.
 const LAYOUT = {
   content: {
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    backgroundColor: SURFACE,
-    '--fl-bg': SURFACE,
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0,
+    boxShadow: '48px 0 0 var(--m3-surface-container-low), var(--mantine-shadow-xs)',
   },
-  header: { flexShrink: 0, backgroundColor: SURFACE, padding: '16px 12px 8px var(--mantine-spacing-lg)' },
-  title: { fontSize: '1.5rem', lineHeight: '2rem', fontWeight: 500 },
+  header: { flexShrink: 0 },
   body: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: 0 },
 } as const;
 
+/** `modal` is true by default: over the page, on the scrim; `false` gives M3's standard side sheet (StandardSideSheet). */
+export type SideSheetProps = (ModalSideSheetProps & { modal?: true }) | (StandardSideSheetProps & { modal: false });
+
 /**
- * LM3 §20 — M3 modal side sheet. The kit prefers a BottomSheet for filters and short forms on every screen; a side
- * sheet is for content read beside the page. Drawer props come last, so a caller can still replace `styles`.
+ * LM3 §20 — M3 side sheet: content read beside the page, such as a record's details while the list stays in view.
+ * Modal by default (over the page, on the scrim); `modal={false}` is the standard one, beside the content in the page's
+ * flow, as the website kit's `SideSheet`. Never a form: one or two fields go in a BasicDialog, more in an AppModal.
  */
-export function SideSheet({
+export function SideSheet({ modal = true, ...props }: SideSheetProps) {
+  return modal ? (
+    <ModalSideSheet {...(props as ModalSideSheetProps)} />
+  ) : (
+    <StandardSideSheet {...(props as StandardSideSheetProps)} />
+  );
+}
+
+// Drawer props come last, so a caller can still replace `styles`.
+function ModalSideSheet({
   title,
   onBack,
   actions,
@@ -45,21 +63,25 @@ export function SideSheet({
   closeButtonProps,
   children,
   ...props
-}: SideSheetProps) {
+}: ModalSideSheetProps) {
   const { t } = useTranslation();
-
   return (
     <Drawer
       position="right"
-      size={`min(${width}px, 100vw)`}
+      // Never wider than the window less 56px: on phones the scrim beside it stays in view to press and the sheet keeps
+      // its open edge (as the website kit's SideSheet)
+      size={`min(${width}px, calc(100vw - 56px))`}
+      transitionProps={SHEET_MOTION.end}
       // Mantine gives the ✕ no name
       closeButtonProps={{ 'aria-label': t('common.close'), ...closeButtonProps }}
       title={
         <Group gap="xs" wrap="nowrap">
           {onBack && (
-            <ActionIcon variant="standard" size="input-sm" aria-label={t('common.back')} onClick={onBack}>
-              <ArrowLeft size={20} />
-            </ActionIcon>
+            <Tooltip label={t('common.back')}>
+              <ActionIcon variant="standard" aria-label={t('common.back')} onClick={onBack}>
+                <ArrowBackIcon size={20} />
+              </ActionIcon>
+            </Tooltip>
           )}
           <Text inherit truncate>
             {title}
@@ -72,10 +94,10 @@ export function SideSheet({
       {...props}
     >
       <DialogScroll className={classes.body} noLineBelow>
-        {children}
+        <NoPageTabs>{children}</NoPageTabs>
       </DialogScroll>
       {actions && (
-        <Group gap="sm" className={classes.actions}>
+        <Group gap="xs" className={classes.actions}>
           {actions}
         </Group>
       )}

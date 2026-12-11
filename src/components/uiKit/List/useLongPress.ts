@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react';
 
 const DELAY = 450; // ms a finger rests before it counts as a long press
 const SLOP = 10; // px it may drift meanwhile (more is a scroll)
@@ -8,6 +8,8 @@ const SLOP = 10; // px it may drift meanwhile (more is a scroll)
  * selects. Spread `handlers` on the element; `targetOf` picks what the press is on from the pointerdown (undefined: not
  * a long-press target) and is handed to `onLongPress`. The click a long press ends with must be swallowed — call
  * `consumeClick()` in the click handler (true once, right after a long press).
+ * (Not Mantine's useLongPress: it can't pick the target at the press, swallow the closing click, hold off the browser's
+ * own long-press menu or take a pen.)
  */
 export function useLongPress<T>(
   onLongPress: (target: T) => void,
@@ -19,6 +21,13 @@ export function useLongPress<T>(
     if (press.current) window.clearTimeout(press.current.timer);
     press.current = null;
   };
+  // A row that goes away mid-press (the list refreshed, the page left) never fires its long press
+  useEffect(() => {
+    const pending = press;
+    return () => {
+      if (pending.current) window.clearTimeout(pending.current.timer);
+    };
+  }, []);
 
   return {
     consumeClick: () => {

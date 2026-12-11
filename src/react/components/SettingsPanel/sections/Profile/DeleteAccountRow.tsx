@@ -1,7 +1,7 @@
-import { ChevronRight, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
+import { ChevronRightIcon, DeleteIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 
 import { useT } from '../../../../context';
@@ -29,12 +29,12 @@ export function DeleteAccountRow({ afterDeleteAccountUrl }: { afterDeleteAccount
   return (
     <>
       <ListItem
-        leading={<Trash2 />}
+        leading={<DeleteIcon />}
         color="red"
         headline={t('settings.deleteAccount')}
         supportingText={t('settings.deleteAccountHint')}
         wrapText
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={open}
       />
       <ConfirmDialog

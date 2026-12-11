@@ -1,7 +1,7 @@
 import { Loader, ThemeIcon, type MantineColor } from '@mantine/core';
-import { ChevronRight, MessageSquare } from 'lucide-react';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
+import { ChevronRightIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { SegmentedList } from '@/components/uiKit/SegmentedList';
 
@@ -9,9 +9,10 @@ import type { PhoneOtpChannel } from '../../../auth/types';
 import type { TranslationKey } from '../../../i18n';
 import { useT } from '../../context';
 import { TelegramIcon, WhatsAppIcon } from '../ui/ProviderIcons';
+import { SmsIcon } from '../ui/symbols';
 
 const ICONS: Record<PhoneOtpChannel, ReactNode> = {
-  sms: <MessageSquare size={20} />,
+  sms: <SmsIcon size={20} />,
   telegram: <TelegramIcon size={20} />,
   whatsapp: <WhatsAppIcon size={20} />,
 };
@@ -51,7 +52,7 @@ export function ChannelButtons({ channels, loading, onSelect }: ChannelButtonsPr
             </ThemeIcon>
           }
           headline={t(LABELS[channel])}
-          trailing={loading && picked === channel ? <Loader size={20} /> : <ChevronRight size={20} />}
+          trailing={loading && picked === channel ? <Loader size={20} /> : <ChevronRightIcon size={20} />}
           disabled={loading}
           onClick={() => {
             setPicked(channel);

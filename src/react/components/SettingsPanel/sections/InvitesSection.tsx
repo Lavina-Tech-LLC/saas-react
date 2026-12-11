@@ -1,9 +1,9 @@
 import { Avatar, Button, Center, Group, Loader, Stack } from '@mantine/core';
-import { Mail } from 'lucide-react';
 import { useState } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { MailIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { RelativeTime } from '@/components/uiKit/RelativeTime';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
@@ -45,7 +45,7 @@ export function InvitesSection() {
     <Stack gap={SECTION_GAP}>
       {error && <AppAlert severity="error">{error}</AppAlert>}
       {invites.length === 0 ? (
-        <EmptyState icon={Mail} title={t('invites.noneTitle')} description={t('invites.none')} />
+        <EmptyState icon={MailIcon} title={t('invites.noneTitle')} description={t('invites.none')} />
       ) : (
         <SettingsGroup>
           {invites.map((invite) => {

@@ -1,8 +1,8 @@
 import { Badge, Stack } from '@mantine/core';
-import { LogIn, Mail, Phone } from 'lucide-react';
 import { useState } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
+import { MailIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
 import { SECTION_GAP } from '@/styles/spacing';
@@ -10,6 +10,7 @@ import { SECTION_GAP } from '@/styles/spacing';
 import type { TranslationKey } from '../../../../../i18n';
 import { useSaaSContext } from '../../../../context';
 import { useAuth } from '../../../../hooks/useAuth';
+import { CallIcon, LoginIcon } from '../../../ui/symbols';
 import { DeleteAccountRow } from './DeleteAccountRow';
 import { FaceRow } from './FaceRow';
 import { NameRow } from './NameRow';
@@ -51,13 +52,13 @@ export function ProfileSection({ afterDeleteAccountUrl }: { afterDeleteAccountUr
       <SettingsGroup title={t('settings.group.personal')}>
         <NameRow onSaved={setNotice} />
         <ListItem
-          leading={<Mail />}
+          leading={<MailIcon />}
           headline={t('identifier.email')}
           supportingText={user?.email || t('common.notSet')}
           trailing={verified(user?.email ? user.emailVerified : false)}
         />
         <ListItem
-          leading={<Phone />}
+          leading={<CallIcon />}
           headline={t('identifier.phone')}
           supportingText={user?.phone || t('common.notSet')}
           trailing={verified(user?.phone ? user.phoneVerified : false)}
@@ -65,7 +66,7 @@ export function ProfileSection({ afterDeleteAccountUrl }: { afterDeleteAccountUr
       </SettingsGroup>
       <SettingsGroup title={t('settings.group.security')}>
         <ListItem
-          leading={<LogIn />}
+          leading={<LoginIcon />}
           headline={t('settings.authProvider')}
           supportingText={provider ? t(provider) : (user?.provider ?? t('common.notSet'))}
         />

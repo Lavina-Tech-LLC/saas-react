@@ -1,9 +1,9 @@
 import { Paper, Table, Text } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
-import { Check, Copy, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { CellSubtext } from '@/components/uiKit/CellText';
+import { CheckIcon, CloseIcon, ContentCopyIcon } from '@/components/uiKit/Icon';
 import { RelativeTime } from '@/components/uiKit/RelativeTime';
 import { ACTION_COLOR, TableActions } from '@/components/uiKit/TableActions';
 import { TableScroll } from '@/components/uiKit/TableScroll';
@@ -64,14 +64,14 @@ export function InviteLinksTable({ links, onRevoke }: { links: InviteLink[]; onR
                         {
                           key: 'copy',
                           label: copied ? t('common.copied') : t('people.copyInviteLink'),
-                          icon: copied ? Check : Copy,
+                          icon: copied ? CheckIcon : ContentCopyIcon,
                           color: copied ? 'green' : ACTION_COLOR.duplicate,
                           onClick: () => copy(link),
                         },
                         {
                           key: 'revoke',
                           label: t('people.revokeLink'),
-                          icon: X,
+                          icon: CloseIcon,
                           destructive: true,
                           onClick: () => onRevoke(link),
                         },

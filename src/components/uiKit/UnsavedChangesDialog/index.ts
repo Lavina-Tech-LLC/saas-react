@@ -1,1 +1,1 @@
-export * from './UnsavedChangesDialog';
+export { UnsavedChangesDialog } from './UnsavedChangesDialog';

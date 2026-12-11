@@ -23,6 +23,9 @@ export const en = {
   'common.moreActionsFor': 'More actions for {name}',
   'common.tableContent': 'Table content',
   'common.typeToConfirm': 'Type {text} to confirm',
+  'common.expandSheet': 'Expand the sheet',
+  'common.scrollStart': 'Scroll left',
+  'common.scrollEnd': 'Scroll right',
 
   // --- Sign in / sign up ---
   'signIn.title': 'Sign in to your account',

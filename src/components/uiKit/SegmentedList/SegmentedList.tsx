@@ -1,6 +1,9 @@
+import { ThemeIcon, type MantineColor, type MantineSize } from '@mantine/core';
 import type { CSSProperties, ReactNode, Ref } from 'react';
 
+import { type IconComponent } from '@/components/uiKit/Icon';
 import { List, ListItem } from '@/components/uiKit/List';
+import { useBelow } from '@/hooks/useScreen';
 
 import classes from './SegmentedList.module.css';
 
@@ -13,6 +16,8 @@ interface SegmentedListProps {
   className?: string;
   style?: CSSProperties;
   ref?: Ref<HTMLUListElement>;
+  /** The rows' size; by default md (M3's touch rows) below sm and the compact sm from sm up. */
+  size?: MantineSize;
 }
 
 interface SegmentedListItemProps {
@@ -28,11 +33,20 @@ interface SegmentedListItemProps {
   selected?: boolean;
 }
 
-// LM3 §13 — M3 Expressive's segmented list: each row its own tile, with no card around it and no hairlines. For settings
-// and short groups of separate items; a long list of one kind (people, files, results) keeps List's standard rows.
-export function SegmentedList({ children, className, ...props }: SegmentedListProps) {
+// LM3 §13 — M3 Expressive's segmented list: every row its own tile, 2px apart, the group's ends rounded
+// (SegmentedList.module.css). For settings and short groups of separate items; a long list of one kind (people, files,
+// results) keeps List's standard rows.
+// M3's 56/72px touch rows on phones and tablets; from sm (a desktop admin) the compact 48/64px rows with 14px text.
+export function SegmentedList({ children, className, size, ...props }: SegmentedListProps) {
+  const touch = useBelow('sm');
   return (
-    <List className={[classes.group, className].filter(Boolean).join(' ')} {...props}>
+    <List
+      // Its own tiles, not List's grouped container
+      grouped={false}
+      className={[classes.group, className].filter(Boolean).join(' ')}
+      size={size ?? (touch ? 'md' : 'sm')}
+      {...props}
+    >
       {children}
     </List>
   );
@@ -55,5 +69,19 @@ export function SegmentedListItem({
       onClick={onClick}
       selected={selected}
     />
+  );
+}
+
+interface SegmentedListIconProps {
+  icon: IconComponent;
+  color?: MantineColor;
+}
+
+/** A row's leading tonal circle, sized by the row's own avatar slot (32px compact, 40px on touch rows). */
+export function SegmentedListIcon({ icon: Icon, color }: SegmentedListIconProps) {
+  return (
+    <ThemeIcon variant="light" color={color} size="var(--li-avatar)" className={classes.icon} aria-hidden>
+      <Icon className={classes.glyph} />
+    </ThemeIcon>
   );
 }

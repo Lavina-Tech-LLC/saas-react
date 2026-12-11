@@ -2,7 +2,8 @@
    own indicator */
 .bar {
   position: absolute;
-  inset-block-start: 0;
+  /* The box's top edge, or a line its owner names (a filling table's header row, TableScroll's useHeadLine) */
+  inset-block-start: var(--loading-bar-top, 0);
   inset-inline: 0;
   z-index: 1;
   height: 4px;
@@ -16,17 +17,18 @@
   position: absolute;
   inset-block: 0;
   width: 100%;
-  animation: 2s linear infinite;
 }
 
+/* Each animation is one full shorthand with its name: a production build's minifier turns a nameless shorthand into
+   `animation: none` (CircularLoader.module.css) */
 .primary {
   left: -145.166611%;
-  animation-name: loading-bar-primary;
+  animation: loading-bar-primary 2s linear infinite;
 }
 
 .secondary {
   left: -54.888891%;
-  animation-name: loading-bar-secondary;
+  animation: loading-bar-secondary 2s linear infinite;
 }
 
 .inner {
@@ -34,15 +36,14 @@
   inset: 0;
   border-radius: 999px;
   background: var(--m3-indicator);
-  animation: 2s linear infinite;
 }
 
 .primary .inner {
-  animation-name: loading-bar-primary-scale;
+  animation: loading-bar-primary-scale 2s linear infinite;
 }
 
 .secondary .inner {
-  animation-name: loading-bar-secondary-scale;
+  animation: loading-bar-secondary-scale 2s linear infinite;
 }
 
 @keyframes loading-bar-primary {

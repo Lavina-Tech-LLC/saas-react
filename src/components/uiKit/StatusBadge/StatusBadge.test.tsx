@@ -1,11 +1,13 @@
-import { CheckCircle, Circle } from 'lucide-react';
-
-import { render, screen } from '@/test/index';
+import { CheckCircleIcon, CircleIcon } from '@/components/uiKit/Icon';
+import { render, screen } from '@/test';
 
 import { defineStatuses } from './defineStatuses';
 import { StatusBadge } from './StatusBadge';
 
-const STATUS = defineStatuses({ done: { color: 'green', icon: CheckCircle }, draft: { color: 'gray', icon: Circle } });
+const STATUS = defineStatuses({
+  done: { color: 'green', icon: CheckCircleIcon },
+  draft: { color: 'gray', icon: CircleIcon },
+});
 
 describe('StatusBadge', () => {
   it('shows the label in the status color with its icon', () => {

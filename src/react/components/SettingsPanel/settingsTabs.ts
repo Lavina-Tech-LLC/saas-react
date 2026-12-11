@@ -1,7 +1,16 @@
 import type { MantineColor } from '@mantine/core';
-import { Building2, CreditCard, KeyRound, Mail, User, Users, type LucideIcon } from 'lucide-react';
+
+import {
+  CreditCardIcon,
+  DomainIcon,
+  GroupIcon,
+  MailIcon,
+  PersonIcon,
+  type IconComponent,
+} from '@/components/uiKit/Icon';
 
 import type { TranslationKey } from '../../../i18n';
+import { KeyIcon } from '../ui/symbols';
 
 export type SettingsTab = 'profile' | 'organization' | 'people' | 'apiKeys' | 'invites' | 'billing';
 export type SettingsRole = 'any' | 'admin' | 'owner';
@@ -11,7 +20,7 @@ export interface SettingsTabItem {
   label: TranslationKey;
   /** What the section holds, under its name in the phone list. */
   hint: TranslationKey;
-  icon: LucideIcon;
+  icon: IconComponent;
   /** The icon's tint by meaning (LM3 §13). */
   color: MantineColor;
   /** Who sees it: everyone, admins and owners, or the owner. */
@@ -23,7 +32,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'profile',
     label: 'settings.tab.profile',
     hint: 'settings.tabHint.profile',
-    icon: User,
+    icon: PersonIcon,
     color: 'brand',
     role: 'any',
   },
@@ -31,7 +40,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'organization',
     label: 'settings.tab.organization',
     hint: 'settings.tabHint.organization',
-    icon: Building2,
+    icon: DomainIcon,
     color: 'indigo',
     role: 'any',
   },
@@ -39,7 +48,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'people',
     label: 'settings.tab.people',
     hint: 'settings.tabHint.people',
-    icon: Users,
+    icon: GroupIcon,
     color: 'teal',
     role: 'admin',
   },
@@ -47,7 +56,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'apiKeys',
     label: 'settings.tab.apiKeys',
     hint: 'settings.tabHint.apiKeys',
-    icon: KeyRound,
+    icon: KeyIcon,
     color: 'orange',
     role: 'admin',
   },
@@ -55,7 +64,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'invites',
     label: 'settings.tab.invites',
     hint: 'settings.tabHint.invites',
-    icon: Mail,
+    icon: MailIcon,
     color: 'violet',
     role: 'any',
   },
@@ -63,7 +72,7 @@ export const SETTINGS_TABS: SettingsTabItem[] = [
     key: 'billing',
     label: 'settings.tab.billing',
     hint: 'settings.tabHint.billing',
-    icon: CreditCard,
+    icon: CreditCardIcon,
     color: 'pink',
     role: 'owner',
   },

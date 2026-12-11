@@ -1,23 +1,35 @@
-/* LM3 §14 — cell text stays on one line; the full text is the title */
+/* LM3 §14 — cell text stays whole and on one line: never wrapped; a long value widens its column and the table
+   scrolls sideways (TableScroll). Only a free-text value that can run long is cut, with "…" (`cutAt`) */
 .text {
-  max-width: 320px;
-  overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 /* CellName's name as a button (`onOpen`): looks like the cell's text, with a focus ring for the keyboard */
 .open {
-  max-width: 100%;
-  overflow: hidden;
   color: inherit;
   font: inherit;
-  text-overflow: ellipsis;
+  white-space: nowrap;
   vertical-align: top;
   border-radius: var(--mantine-radius-xs);
 }
 
 .open:focus-visible {
-  outline: 2px solid var(--mantine-primary-color-filled);
+  outline: 2px solid var(--m3-indicator);
   outline-offset: 2px;
+}
+
+/* A row's picture shown whole (CellImage fit="contain": product shots, logos): in a frame, grey in light and white in
+   dark, its white canvas melting into it */
+.picture {
+  background-color: light-dark(var(--m3-surface-container), var(--mantine-color-white));
+  isolation: isolate;
+}
+
+.picture :global(.mantine-Avatar-image) {
+  padding: var(--mantine-spacing-2xs);
+  /* The picture's corners follow the frame's: the frame's radius on the image, whose content is trimmed to the curve of
+     its content edge — that radius less the padding (CSS: nested corners take the outer radius minus the gap) */
+  border-radius: var(--avatar-radius);
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }

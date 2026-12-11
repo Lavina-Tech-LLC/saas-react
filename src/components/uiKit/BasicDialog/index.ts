@@ -1,2 +1,2 @@
-export * from './BasicDialog';
-export * from './DialogList';
+export { BasicDialog } from './BasicDialog';
+export { DialogList } from './DialogList';

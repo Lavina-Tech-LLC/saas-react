@@ -1,8 +1,8 @@
 import { Group, Menu, type MantineColor } from '@mantine/core';
-import { MoreHorizontal, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MoreHorizIcon, type IconComponent } from '@/components/uiKit/Icon';
 import { useScreen } from '@/hooks/useScreen';
 
 import { ACTION_COLOR } from './actionColors';
@@ -12,7 +12,7 @@ export interface RowAction {
   key: string;
   /** A verb ("Duplicate", "Run history"): the button's tooltip and name, or the menu item's text. */
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   onClick?: () => void;
   /** Renders the action as a link (a router Link, an `<a href>`); dropped while the action is disabled. */
   renderRoot?: (props: Record<string, unknown>) => ReactNode;
@@ -71,7 +71,7 @@ export function TableActions({ name, actions, disabled }: TableActionsProps) {
               tonal
               label={t('common.moreActions')}
               aria-label={t('common.moreActionsFor', { name })}
-              icon={MoreHorizontal}
+              icon={MoreHorizIcon}
               disabled={disabled}
             />
           </Menu.Target>

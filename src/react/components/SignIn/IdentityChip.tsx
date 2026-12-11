@@ -1,8 +1,10 @@
 import { Button, ThemeIcon } from '@mantine/core';
-import { ChevronDown, Mail, Phone } from 'lucide-react';
+
+import { KeyboardArrowDownIcon, MailIcon } from '@/components/uiKit/Icon';
 
 import type { IdentifierKind } from '../../../auth/identifier';
 import { useT } from '../../context';
+import { CallIcon } from '../ui/symbols';
 
 interface IdentityChipProps {
   identifier: string;
@@ -22,10 +24,10 @@ export function IdentityChip({ identifier, kind, onChange }: IdentityChipProps) 
       pl={4}
       leftSection={
         <ThemeIcon size={28} radius="xl" variant="light">
-          {kind === 'phone' ? <Phone size={14} /> : <Mail size={14} />}
+          {kind === 'phone' ? <CallIcon size={14} /> : <MailIcon size={14} />}
         </ThemeIcon>
       }
-      rightSection={<ChevronDown size={16} />}
+      rightSection={<KeyboardArrowDownIcon size={16} />}
       aria-label={`${value} — ${t('common.change')}`}
       onClick={onChange}
       styles={{ label: { fontFamily: kind === 'phone' ? 'var(--mantine-font-family-monospace)' : undefined } }}

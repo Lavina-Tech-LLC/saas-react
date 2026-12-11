@@ -1,7 +1,7 @@
 import { Badge, Group, Paper, Table } from '@mantine/core';
-import { Trash2 } from 'lucide-react';
 
 import { CellSubtext, CellText } from '@/components/uiKit/CellText';
+import { DeleteIcon } from '@/components/uiKit/Icon';
 import { RelativeTime } from '@/components/uiKit/RelativeTime';
 import { TableActions } from '@/components/uiKit/TableActions';
 import { TableScroll } from '@/components/uiKit/TableScroll';
@@ -66,7 +66,7 @@ export function ApiKeysTable({ keys, onRevoke }: { keys: ApiKey[]; onRevoke: (ke
                       {
                         key: 'revoke',
                         label: t('apiKeys.revoke'),
-                        icon: Trash2,
+                        icon: DeleteIcon,
                         destructive: true,
                         onClick: () => onRevoke(key),
                       },

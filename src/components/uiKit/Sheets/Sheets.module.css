@@ -8,20 +8,54 @@
 .actions {
   flex-shrink: 0;
   padding: var(--mantine-spacing-md) var(--mantine-spacing-lg) var(--mantine-spacing-lg);
-  border-top: 1px solid var(--m3-outline-variant);
+  border-top: var(--m3-hairline);
 }
 
-/* Bottom sheet: 28px top corners, up to the screen's height less M3's 56px top margin; it follows the finger (swipe) */
+/* Bottom sheet (SheetBottomTokens): the low container at level 1 with extra large (28px) top corners, up to the screen's
+   height less M3's 56px top margin; it follows the finger (swipe) and, let go short of closing, settles back on the
+   default spatial spring. That spring brings it up a little past its place: a solid shadow of its own color below it
+   fills the gap, as Compose stretches the sheet. */
 .sheet {
   display: flex;
   flex-direction: column;
   max-height: calc(100dvh - 56px);
   border-radius: var(--mantine-radius-xl) var(--mantine-radius-xl) 0 0;
-  background-color: var(--m3-surface-container-low);
-  --fl-bg: var(--m3-surface-container-low);
+  background-color: var(--m3-dialog);
+  box-shadow:
+    0 64px 0 var(--m3-dialog),
+    var(--mantine-shadow-xs);
+  --fl-bg: var(--m3-dialog);
+  transition: transform var(--m3-spring-default-spatial-duration) var(--m3-spring-default-spatial);
+}
+.sheet[data-dragging] {
+  transition: none;
 }
 
-/* The top: the drag handle (32 × 4 in a 48px touch row, M3) and the title; swiping it down closes the sheet */
+/* An expandable sheet (expandTo, useExpandableSheet): half the screen at most at first, as M3's partially expanded
+   sheet; expanding sets its height, which moves on the same spring. Over the whole screen it has no corners and keeps
+   clear of the status bar */
+.sheet[data-expandable] {
+  max-height: 50dvh;
+  transition:
+    transform var(--m3-spring-default-spatial-duration) var(--m3-spring-default-spatial),
+    height var(--m3-spring-default-spatial-duration) var(--m3-spring-default-spatial);
+}
+.sheet[data-expandable][data-dragging] {
+  transition: none;
+}
+.sheet[data-full] {
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet[data-expandable] {
+    transition: none;
+  }
+}
+
+/* The top: the drag handle (32 × 4 in on-surface-variant, 22px above and below it — Compose's DragHandle) and the
+   title; swiping it down closes the sheet */
 .top {
   flex-shrink: 0;
   touch-action: none;
@@ -34,9 +68,9 @@
 .handle {
   display: block;
   width: 48px;
-  height: 36px;
+  height: 48px;
   margin-inline: auto;
-  padding-top: 16px;
+  padding-top: 22px;
 }
 .handle::before {
   content: '';
@@ -46,15 +80,11 @@
   margin-inline: auto;
   border-radius: 2px;
   background-color: var(--m3-on-surface-variant);
-  opacity: 0.4;
 }
 
 .title {
-  padding: 4px var(--mantine-spacing-lg) var(--mantine-spacing-md);
-  font-family: var(--mantine-font-family-headings);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 2rem;
+  padding: 0 var(--mantine-spacing-lg) var(--mantine-spacing-sm);
+  font: var(--m3-headline-small);
 }
 
 .sheetBody {
@@ -66,7 +96,8 @@
   padding-top: var(--mantine-spacing-xs);
 }
 
+/* The action bar: 12px over the buttons, 16px under them — a slim footer, not a band */
 .sheetActions {
   flex-shrink: 0;
-  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg) var(--mantine-spacing-lg);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-lg) var(--mantine-spacing-md);
 }

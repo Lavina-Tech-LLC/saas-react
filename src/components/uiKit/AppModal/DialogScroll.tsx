@@ -1,7 +1,7 @@
 import { ScrollArea } from '@mantine/core';
 import type { ReactNode } from 'react';
 
-import classes from './Dialog.module.css';
+import classes from './AppModal.module.css';
 import { useScrollEdges } from './useScrollEdges';
 
 interface DialogScrollProps {

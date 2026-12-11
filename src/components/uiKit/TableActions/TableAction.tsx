@@ -6,8 +6,10 @@ import {
   type MantineTheme,
   type PolymorphicComponentProps,
 } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
 
+import { type IconComponent } from '@/components/uiKit/Icon';
+import { usePagePanel } from '@/components/uiKit/PageLayout';
+import { useScreen } from '@/hooks/useScreen';
 import { whiteContrast } from '@/styles/m3/contrast';
 
 export type TableActionProps = PolymorphicComponentProps<
@@ -16,7 +18,7 @@ export type TableActionProps = PolymorphicComponentProps<
 > & {
   /** The tooltip, and the accessible name unless `aria-label` says more ("More actions for Order #10001"). */
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   /** The row's ⋯ menu trigger: the one tonal button among the filled ones. */
   tonal?: boolean;
 };
@@ -25,6 +27,9 @@ const TOOLTIP_EVENTS = { hover: true, focus: true, touch: false };
 
 /** Space between neighbouring row action buttons — the same in tables, cards and lists. */
 export const ACTION_GAP = 6;
+
+// M3 Expressive's extra small icon button (IconButtonXSmallTokens: 32dp, its glyph 20), as the website kit's row actions
+const ROW_ACTION_SIZE = 32;
 
 // WCAG's minimum for icons and other graphics
 const ICON_CONTRAST = 3;
@@ -38,20 +43,24 @@ function whiteIconColor(theme: MantineTheme, color: string) {
   return `${color}.${index === -1 ? shades.length - 1 : index}`;
 }
 
-// LM3 §14 — one row action: a filled icon button in its action's color, named by aria-label + Tooltip. TableActions
-// lays several out; use it alone for a single action outside a table.
+// LM3 §14 — one row action: a filled icon button in its action's color, named by aria-label + Tooltip. In the shell's
+// panel (Google's layout) it is a plain icon button instead, as Google's tables draw theirs: the icon grey, or in its
+// action's own color when it has one (delete red). TableActions lays several out; use it alone for a single action
+// outside a table.
 export function TableAction({ label, icon: Icon, 'aria-label': ariaLabel, tonal, color, ...props }: TableActionProps) {
   const theme = useMantineTheme();
+  const { isMobile } = useScreen();
+  const plain = Boolean(usePagePanel(isMobile));
   const filledColor = color && !tonal ? whiteIconColor(theme, color) : color;
   return (
     <Tooltip label={label} events={TOOLTIP_EVENTS}>
       <ActionIcon
         {...props}
-        color={filledColor}
+        color={plain ? color : filledColor}
         autoContrast={false}
         aria-label={ariaLabel ?? label}
-        size="input-xs"
-        variant={tonal ? 'light' : 'filled'}
+        size={ROW_ACTION_SIZE}
+        variant={plain ? 'standard' : tonal ? 'light' : 'filled'}
         data-row-action
       >
         <Icon aria-hidden />

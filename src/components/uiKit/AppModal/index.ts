@@ -1,2 +1,3 @@
-export * from './AppModal';
-export * from './DialogScroll';
+export { AppModal } from './AppModal';
+export type { AppModalAction } from './appModalParts';
+export { DialogScroll, OwnScroll } from './DialogScroll';

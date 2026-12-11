@@ -12,7 +12,7 @@ export interface AppModalAction {
 export const mainActionProps = ({ onClick, form, loading, disabled }: AppModalAction) =>
   ({ type: form ? 'submit' : 'button', form, onClick, loading, disabled }) as const;
 
-// With actions the body lays out its own scroller and action row (Dialog.module.css), so the theme's body padding and
+// With actions the body lays out its own scroller and action row (AppModal.module.css), so the theme's body padding and
 // scrolling are off; globals.css leaves a body that sets its own overflow alone
 export const BODY_WITH_ACTIONS = {
   body: { display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: 0 },

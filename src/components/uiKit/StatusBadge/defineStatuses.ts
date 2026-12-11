@@ -1,10 +1,11 @@
 import type { MantineColor } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
+
+import { type IconComponent } from '@/components/uiKit/Icon';
 
 /** How one status looks (LM3 §22): its color and icon. */
 export interface StatusStyle {
   color: MantineColor;
-  icon: LucideIcon;
+  icon: IconComponent;
 }
 
 // Typed status → style map for <StatusBadge {...MAP[status]}>: a wrong color or a missing status fails the type check

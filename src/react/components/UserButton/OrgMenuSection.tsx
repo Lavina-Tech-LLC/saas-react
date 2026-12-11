@@ -1,11 +1,13 @@
 import { Avatar, Group, Menu, Text } from '@mantine/core';
-import { Building2, Check, Settings2 } from 'lucide-react';
+
+import { CheckIcon, DomainIcon } from '@/components/uiKit/Icon';
 
 import type { Org } from '../../../auth/types';
 import { useSaaSContext } from '../../context';
 import { useOrg } from '../../hooks/useOrg';
 import { orgInitials } from '../ui/initials';
 import { roleLabel } from '../ui/RoleBadge';
+import { TuneIcon } from '../ui/symbols';
 
 interface OrgMenuSectionProps {
   onSelect: (org: Org) => void;
@@ -41,7 +43,7 @@ export function OrgMenuSection({ onSelect, onManage, onOrgSettingsClick }: OrgMe
                     {roleLabel(t, org.role)}
                   </Text>
                 )}
-                {active && <Check size={20} color="var(--m3-indicator)" />}
+                {active && <CheckIcon size={20} style={{ color: 'var(--m3-indicator)' }} />}
               </Group>
             }
           >
@@ -51,11 +53,11 @@ export function OrgMenuSection({ onSelect, onManage, onOrgSettingsClick }: OrgMe
           </Menu.Item>
         );
       })}
-      <Menu.Item leftSection={<Building2 size={20} />} onClick={onManage}>
+      <Menu.Item leftSection={<DomainIcon size={20} />} onClick={onManage}>
         {t('org.manage')}
       </Menu.Item>
       {selectedOrg && onOrgSettingsClick && (
-        <Menu.Item leftSection={<Settings2 size={20} />} onClick={() => onOrgSettingsClick(selectedOrg)}>
+        <Menu.Item leftSection={<TuneIcon size={20} />} onClick={() => onOrgSettingsClick(selectedOrg)}>
           {t('org.settings')}
         </Menu.Item>
       )}

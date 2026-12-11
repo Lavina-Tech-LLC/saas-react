@@ -1,1 +1,1 @@
-export * from './SegmentedList';
+export { SegmentedList, SegmentedListItem, SegmentedListIcon } from './SegmentedList';

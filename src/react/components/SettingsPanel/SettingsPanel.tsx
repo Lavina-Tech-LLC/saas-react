@@ -1,7 +1,7 @@
 import { ActionIcon, Box, Flex, Modal, ScrollArea, Title, Tooltip } from '@mantine/core';
-import { ArrowLeft } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 
+import { ArrowBackIcon } from '@/components/uiKit/Icon';
 import { useBelow } from '@/hooks/useScreen';
 import { PAGE_PADDING_X } from '@/styles/spacing';
 
@@ -106,7 +106,7 @@ export function SettingsPanel({
           {onePane && inSection ? (
             <Tooltip label={back}>
               <ActionIcon variant="standard" size="input-sm" aria-label={back} onClick={() => setInSection(false)}>
-                <ArrowLeft size={22} />
+                <ArrowBackIcon size={22} />
               </ActionIcon>
             </Tooltip>
           ) : (

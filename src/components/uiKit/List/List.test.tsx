@@ -1,7 +1,7 @@
 import { Avatar, Checkbox, Switch } from '@mantine/core';
-import { Bell } from 'lucide-react';
 
-import { render, screen, userEvent, within } from '@/test/index';
+import { NotificationsIcon } from '@/components/uiKit/Icon';
+import { render, screen, userEvent, within } from '@/test';
 
 import { List } from './List';
 import { ListItem } from './ListItem';
@@ -11,7 +11,7 @@ describe('List + ListItem', () => {
     render(
       <List subheader="Today" dividers="inset">
         <ListItem headline="Aziza Karimova" leading={<Avatar name="Aziza Karimova" />} leadingType="avatar" />
-        <ListItem headline="Backup" supportingText="Up to date" leading={<Bell />} />
+        <ListItem headline="Backup" supportingText="Up to date" leading={<NotificationsIcon />} />
         <ListItem headline="Album" overline="Shared" supportingText="128 items" lines={3} />
       </List>,
     );
@@ -111,10 +111,15 @@ describe('List + ListItem', () => {
   it('joins the rows of a connected list in place of dividers, with details under a row', () => {
     render(
       <List connected dividers="full" aria-label="History">
-        <ListItem headline="v2.0.0" supportingText="Design system upgrade" leading={<Bell />} leadingType="avatar">
+        <ListItem
+          headline="v2.0.0"
+          supportingText="Design system upgrade"
+          leading={<NotificationsIcon />}
+          leadingType="avatar"
+        >
           <p>Everything new in this release</p>
         </ListItem>
-        <ListItem headline="v1.5.1" leading={<Bell />} leadingType="avatar" />
+        <ListItem headline="v1.5.1" leading={<NotificationsIcon />} leadingType="avatar" />
       </List>,
     );
 
@@ -125,5 +130,25 @@ describe('List + ListItem', () => {
     // The details sit in the same list item, after the row
     expect(within(first).getByText('Everything new in this release')).toBeInTheDocument();
     expect(within(first).getByText('Everything new in this release').closest('[data-lines]')).toBeNull();
+  });
+
+  // The kit's regular list is One UI's grouped list: one container, its rows parted by inset hairlines
+  it('is One UI’s grouped list by default, with inset hairlines, and plain rows on request', () => {
+    render(
+      <>
+        <List aria-label="People">
+          <ListItem headline="Aziza" />
+        </List>
+        <List aria-label="Picks" grouped={false}>
+          <ListItem headline="Bekzod" />
+        </List>
+      </>,
+    );
+    const people = screen.getByRole('list', { name: 'People' });
+    expect(people).toHaveAttribute('data-grouped');
+    expect(people).toHaveAttribute('data-dividers', 'inset');
+    const picks = screen.getByRole('list', { name: 'Picks' });
+    expect(picks).not.toHaveAttribute('data-grouped');
+    expect(picks).not.toHaveAttribute('data-dividers');
   });
 });

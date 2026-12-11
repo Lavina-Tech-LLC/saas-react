@@ -1,7 +1,7 @@
-import { ChevronRight, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
+import { ChevronRightIcon, DeleteIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 
 import type { Org } from '../../../../../auth/types';
@@ -29,12 +29,12 @@ export function OrgDeleteRow({ org, onDeleted }: { org: Org; onDeleted: () => vo
   return (
     <>
       <ListItem
-        leading={<Trash2 />}
+        leading={<DeleteIcon />}
         color="red"
         headline={t('org.delete')}
         supportingText={t('org.deleteHint')}
         wrapText
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={open}
       />
       <ConfirmDialog

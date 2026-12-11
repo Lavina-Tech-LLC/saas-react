@@ -1,6 +1,5 @@
-import { Copy, Pencil, Trash2 } from 'lucide-react';
-
-import { render, screen, userEvent, within } from '@/test/index';
+import { ContentCopyIcon, DeleteIcon, EditIcon } from '@/components/uiKit/Icon';
+import { render, resetViewport, screen, setViewport, userEvent, within } from '@/test';
 
 import { ACTION_COLOR } from './actionColors';
 import { TableActions, type RowAction } from './TableActions';
@@ -8,7 +7,7 @@ import { TableActions, type RowAction } from './TableActions';
 const action = (label: string, extra: Partial<RowAction> = {}): RowAction => ({
   key: label,
   label,
-  icon: Pencil,
+  icon: EditIcon,
   onClick: vi.fn(),
   ...extra,
 });
@@ -16,18 +15,11 @@ const action = (label: string, extra: Partial<RowAction> = {}): RowAction => ({
 const more = () => screen.queryByRole('button', { name: 'More actions for Order #1' });
 const buttons = () => screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
 
-// The setup's matchMedia (no query matches); vi.spyOn would reuse that mock and restoreAllMocks would not undo it
-const defaultMatchMedia = vi.mocked(window.matchMedia).getMockImplementation()!;
-
 // Phones: the component's max-width query matches
-const onPhone = () =>
-  vi.mocked(window.matchMedia).mockImplementation((query: string) => ({
-    ...defaultMatchMedia(query),
-    matches: query.includes('max-width'),
-  }));
+const onPhone = () => setViewport(390);
 
 afterEach(() => {
-  vi.mocked(window.matchMedia).mockImplementation(defaultMatchMedia);
+  resetViewport();
   vi.restoreAllMocks();
 });
 
@@ -49,14 +41,14 @@ describe('TableActions', () => {
   });
 
   it('shows two actions as two filled buttons, each in its color, the brand without one', async () => {
-    const actions = [action('Duplicate', { icon: Copy, color: ACTION_COLOR.duplicate }), action('Email')];
+    const actions = [action('Duplicate', { icon: ContentCopyIcon, color: ACTION_COLOR.duplicate }), action('Email')];
     render(<TableActions name="Order #1" actions={actions} />);
 
     expect(buttons()).toEqual(['Duplicate', 'Email']);
     const duplicate = screen.getByRole('button', { name: 'Duplicate' });
     expect(duplicate).toHaveAttribute('data-variant', 'filled');
     expect(duplicate.getAttribute('style')).toContain('indigo');
-    expect(screen.getByRole('button', { name: 'Email' }).getAttribute('style')).toContain('brand');
+    expect(screen.getByRole('button', { name: 'Email' }).getAttribute('style')).toContain('var(--m3-primary)');
     await userEvent.click(screen.getByRole('button', { name: 'Email' }));
     expect(actions[1].onClick).toHaveBeenCalledOnce();
   });
@@ -65,7 +57,7 @@ describe('TableActions', () => {
     render(
       <TableActions
         name="Order #1"
-        actions={[action('Delete', { icon: Trash2, destructive: true }), action('Duplicate'), action('Email')]}
+        actions={[action('Delete', { icon: DeleteIcon, destructive: true }), action('Duplicate'), action('Email')]}
       />,
     );
     expect(buttons()).toEqual(['Duplicate', 'Email', 'Delete']);

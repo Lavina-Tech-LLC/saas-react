@@ -1,8 +1,8 @@
 import { Avatar, Button, ThemeIcon } from '@mantine/core';
-import { Building2, Check, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { AddIcon, CheckIcon, DomainIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
 
@@ -30,12 +30,12 @@ export function OrgListSection({ onChanged }: { onChanged?: () => void }) {
     return (
       <>
         <EmptyState
-          icon={Building2}
+          icon={DomainIcon}
           title={t('org.emptyTitle')}
           description={canCreate ? t('org.emptyCanCreate') : t('org.emptyInviteOnly')}
           action={
             canCreate && (
-              <Button leftSection={<Plus size={18} />} onClick={() => setCreating(true)}>
+              <Button leftSection={<AddIcon size={18} />} onClick={() => setCreating(true)}>
                 {t('org.new')}
               </Button>
             )
@@ -64,7 +64,7 @@ export function OrgListSection({ onChanged }: { onChanged?: () => void }) {
               supportingText={org.role && roleLabel(t, org.role)}
               selected={current}
               trailingText={current ? t('org.current') : undefined}
-              trailing={current ? <Check size={20} /> : undefined}
+              trailing={current ? <CheckIcon size={20} /> : undefined}
               onClick={current ? undefined : () => switchTo(org.id)}
             />
           );
@@ -74,7 +74,7 @@ export function OrgListSection({ onChanged }: { onChanged?: () => void }) {
             leadingType="avatar"
             leading={
               <ThemeIcon variant="light" size={40} radius="md">
-                <Plus size={20} />
+                <AddIcon size={20} />
               </ThemeIcon>
             }
             headline={t('org.new')}

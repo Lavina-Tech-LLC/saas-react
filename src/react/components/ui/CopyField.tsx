@@ -1,5 +1,6 @@
 import { ActionIcon, CopyButton, Group, TextInput, Tooltip } from '@mantine/core';
-import { Check, Copy } from 'lucide-react';
+
+import { CheckIcon, ContentCopyIcon } from '@/components/uiKit/Icon';
 
 import { useT } from '../../context';
 
@@ -21,7 +22,7 @@ export function CopyField({ value, copyLabel }: { value: string; copyLabel: stri
         {({ copied, copy }) => (
           <Tooltip label={copied ? t('common.copied') : copyLabel} withArrow>
             <ActionIcon variant="default" size="lg" onClick={copy} aria-label={copyLabel}>
-              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? <CheckIcon size={16} /> : <ContentCopyIcon size={16} />}
             </ActionIcon>
           </Tooltip>
         )}

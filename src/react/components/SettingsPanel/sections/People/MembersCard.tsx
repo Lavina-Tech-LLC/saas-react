@@ -1,9 +1,9 @@
 import { Button } from '@mantine/core';
-import { UserPlus, Users } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { GroupIcon, PersonAddIcon } from '@/components/uiKit/Icon';
 
 import type { Member, Role } from '../../../../../auth/types';
 import { useT } from '../../../../context';
@@ -46,13 +46,13 @@ export function MembersCard({ orgId, assignableRoles, onInvited, ...invite }: Me
     <SettingsBlock
       title={t('people.members')}
       action={
-        <Button leftSection={<UserPlus size={18} />} onClick={() => setInviting(true)}>
+        <Button leftSection={<PersonAddIcon size={18} />} onClick={() => setInviting(true)}>
           {t('people.invite')}
         </Button>
       }
     >
       {members.length === 0 ? (
-        <EmptyState icon={Users} title={t('people.noMembers')} description={t('people.noMembersHint')} />
+        <EmptyState icon={GroupIcon} title={t('people.noMembers')} description={t('people.noMembersHint')} />
       ) : (
         <MembersTable members={members} onEdit={setEditing} onRemove={setRemoving} />
       )}

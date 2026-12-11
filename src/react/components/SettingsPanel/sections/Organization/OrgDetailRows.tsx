@@ -1,8 +1,8 @@
 import { Avatar, Button, Group, Stack, TextInput } from '@mantine/core';
-import { Building2, ChevronRight, ImageIcon, Link2, UserCog } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
+import { ChevronRightIcon, DomainIcon, ImageIcon, LinkIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
@@ -12,6 +12,7 @@ import { useOrg } from '../../../../hooks/useOrg';
 import { AvatarUploadModal } from '../../../AvatarUpload/AvatarUploadModal';
 import { orgInitials } from '../../../ui/initials';
 import { roleLabel } from '../../../ui/RoleBadge';
+import { ManageAccountsIcon } from '../../../ui/symbols';
 
 const FORM = 'saas-rename-org';
 
@@ -50,10 +51,10 @@ export function OrgDetailRows({ org, onUpdated }: { org: Org; onUpdated: () => v
   return (
     <>
       <ListItem
-        leading={<Building2 />}
+        leading={<DomainIcon />}
         headline={t('common.name')}
         supportingText={org.name}
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={() => open('name')}
       />
       <ListItem
@@ -66,14 +67,18 @@ export function OrgDetailRows({ org, onUpdated }: { org: Org; onUpdated: () => v
             <Avatar src={org.avatarUrl} radius="md" color="initials" name={org.name}>
               {orgInitials(org.name)}
             </Avatar>
-            <ChevronRight size={20} />
+            <ChevronRightIcon size={20} />
           </Group>
         }
         onClick={() => open('logo')}
       />
-      <ListItem leading={<Link2 />} headline={t('org.address')} supportingText={org.slug} />
+      <ListItem leading={<LinkIcon />} headline={t('org.address')} supportingText={org.slug} />
       {org.role && (
-        <ListItem leading={<UserCog />} headline={t('org.yourRole')} supportingText={roleLabel(t, org.role)} />
+        <ListItem
+          leading={<ManageAccountsIcon />}
+          headline={t('org.yourRole')}
+          supportingText={roleLabel(t, org.role)}
+        />
       )}
       <BottomSheet
         opened={dialog === 'name'}

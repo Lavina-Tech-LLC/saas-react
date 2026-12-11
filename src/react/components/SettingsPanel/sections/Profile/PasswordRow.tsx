@@ -1,8 +1,8 @@
 import { Button, PasswordInput, Stack } from '@mantine/core';
-import { ChevronRight, Lock } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
+import { ChevronRightIcon, LockIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
@@ -44,10 +44,10 @@ export function PasswordRow({ onChanged }: { onChanged: () => void }) {
   return (
     <>
       <ListItem
-        leading={<Lock />}
+        leading={<LockIcon />}
         headline={t('signIn.password')}
         supportingText={t('settings.passwordHint', { min: minLength })}
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={open}
       />
       <BottomSheet

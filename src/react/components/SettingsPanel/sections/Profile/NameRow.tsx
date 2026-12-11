@@ -1,8 +1,8 @@
 import { Button, Stack, TextInput } from '@mantine/core';
-import { ChevronRight, UserRound } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
+import { ChevronRightIcon, PersonIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
@@ -36,10 +36,10 @@ export function NameRow({ onSaved }: { onSaved: (notice: TranslationKey) => void
   return (
     <>
       <ListItem
-        leading={<UserRound />}
+        leading={<PersonIcon />}
         headline={t('common.name')}
         supportingText={user?.name || t('common.notSet')}
-        trailing={<ChevronRight size={20} />}
+        trailing={<ChevronRightIcon size={20} />}
         onClick={open}
       />
       <BottomSheet

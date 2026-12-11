@@ -20,3 +20,10 @@ export function useScreen() {
   const belowMd = useBelow('md');
   return { isMobile: belowXs, isTablet: !belowXs && belowMd };
 }
+
+/** Whether a list's search box takes the focus when the list opens: on desktop only — on phones and tablets the
+ *  keyboard would come up over the list before anyone asked to type. */
+export function useSearchAutofocus() {
+  const { isMobile, isTablet } = useScreen();
+  return !isMobile && !isTablet;
+}

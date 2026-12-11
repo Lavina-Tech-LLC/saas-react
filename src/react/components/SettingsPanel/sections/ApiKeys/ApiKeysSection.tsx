@@ -1,16 +1,17 @@
 import { Button, Center, Loader, Stack } from '@mantine/core';
-import { KeyRound, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { AddIcon } from '@/components/uiKit/Icon';
 import { SECTION_GAP } from '@/styles/spacing';
 
 import type { ApiKey, CreatedApiKey } from '../../../../../auth/types';
 import { useT } from '../../../../context';
 import { useApiKeys } from '../../../../hooks/useApiKeys';
 import { useOrg } from '../../../../hooks/useOrg';
+import { KeyIcon } from '../../../ui/symbols';
 import { SettingsBlock } from '../../SettingsBlock';
 import { ApiKeysTable } from './ApiKeysTable';
 import { CreateApiKeySheet } from './CreateApiKeySheet';
@@ -27,7 +28,7 @@ export function ApiKeysSection() {
   const [isRevoking, setIsRevoking] = useState(false);
 
   if (!selectedOrg) {
-    return <EmptyState icon={KeyRound} title={t('people.noOrgTitle')} description={t('settings.selectOrgApiKeys')} />;
+    return <EmptyState icon={KeyIcon} title={t('people.noOrgTitle')} description={t('settings.selectOrgApiKeys')} />;
   }
 
   const confirmRevoke = async () => {
@@ -38,7 +39,7 @@ export function ApiKeysSection() {
     if (revoked) setRevoking(null); // on failure the dialog stays open with the error
   };
   const createButton = (
-    <Button leftSection={<Plus size={18} />} onClick={() => setCreateOpen(true)}>
+    <Button leftSection={<AddIcon size={18} />} onClick={() => setCreateOpen(true)}>
       {t('apiKeys.create')}
     </Button>
   );
@@ -51,7 +52,7 @@ export function ApiKeysSection() {
       </Center>
     );
   } else if (keys.length === 0) {
-    content = <EmptyState icon={KeyRound} title={t('apiKeys.noneTitle')} description={t('apiKeys.none')} />;
+    content = <EmptyState icon={KeyIcon} title={t('apiKeys.noneTitle')} description={t('apiKeys.none')} />;
   } else {
     content = <ApiKeysTable keys={keys} onRevoke={setRevoking} />;
   }

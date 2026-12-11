@@ -9,3 +9,19 @@ export const TABLE_SCROLL_AREA = {
   scrollbarSize: 12,
   offsetScrollbars: 'present',
 } as const satisfies ScrollAreaProps;
+
+/** Where a pointer can drag a scrollbar (a mouse that hovers). */
+export const MOUSE_QUERY = '(hover: hover) and (pointer: fine)';
+
+/** A table's sideways scroll on a touch screen: swiped, with no bar, as Google's apps scroll a list sideways on a phone
+ *  and as the website kit's table does. */
+export const TOUCH_SCROLL_AREA = { ...TABLE_SCROLL_AREA, type: 'never' } as const satisfies ScrollAreaProps;
+
+/** The page's main table in the shell's panel (TableScroll `fill`): it scrolls both ways in its own box, with the thin
+ *  scrollbars the sidebar has, shown on hover and laid over its bottom and end edges. */
+export const FILL_SCROLL_AREA = {
+  type: 'hover',
+  scrollbars: 'xy',
+  scrollbarSize: 11,
+  offsetScrollbars: false,
+} as const satisfies ScrollAreaProps;

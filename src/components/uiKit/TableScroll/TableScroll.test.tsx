@@ -1,8 +1,9 @@
 import { Table } from '@mantine/core';
 
-import { render, screen } from '@/test/index';
+import { render, screen } from '@/test';
 
 import { TableScroll } from './TableScroll';
+import tableCss from './TableScroll.module.css?raw';
 
 function Demo({ loading }: { loading?: boolean }) {
   return (
@@ -47,5 +48,12 @@ describe('TableScroll', () => {
     rerender(<Demo />);
     expect(frame).not.toHaveAttribute('aria-busy');
     expect(frame.querySelector(':scope > [aria-hidden]')).not.toBeInTheDocument();
+  });
+
+  // Light's elevated card read as a white rim around a table: a card holding one is flat, with the rows' hairline
+  it("gives the card around a table the rows' hairline edge and no shadow, in both schemes", () => {
+    const rule = /:global\(\.mantine-Paper-root\):has\(\.frame\) \{([^}]*)\}/.exec(tableCss)?.[1] ?? '';
+    expect(rule).toContain('--m3-card-edge: var(--m3-outline-variant);');
+    expect(rule).toContain('--m3-card-shadow: none;');
   });
 });

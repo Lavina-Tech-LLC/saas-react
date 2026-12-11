@@ -11,8 +11,9 @@ import {
   type MantineSize,
   type NavLinkProps,
 } from '@mantine/core';
-import { ChevronsUpDown, LogOut, Settings } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+
+import { LogoutIcon, SettingsIcon } from '@/components/uiKit/Icon';
 
 import type { Org } from '../../../auth/types';
 import { useT } from '../../context';
@@ -21,6 +22,7 @@ import { useInvites } from '../../hooks/useInvites';
 import { useOrg } from '../../hooks/useOrg';
 import type { SettingsTab } from '../SettingsPanel/SettingsPanel';
 import { userInitial } from '../ui/initials';
+import { UnfoldMoreIcon } from '../ui/symbols';
 import { LazySettingsPanel, preloadSettingsPanel } from './LazySettingsPanel';
 import { OrgMenuSection } from './OrgMenuSection';
 import { PreferencesMenuSection } from './PreferencesMenuSection';
@@ -75,7 +77,7 @@ export function UserButton({
   const { selectedOrg, selectOrg, refresh: refreshOrgs } = useOrg();
   const { invites } = useInvites();
   const [opened, setOpened] = useState(false);
-  // The tab Settings opens on; null while it is closed
+  // The tab SettingsIcon opens on; null while it is closed
   const [settingsTab, setSettingsTab] = useState<SettingsTab | null>(null);
   // The panel mounts on its first open and then stays, so closing it keeps its transition
   const [settingsMounted, setSettingsMounted] = useState(false);
@@ -133,7 +135,7 @@ export function UserButton({
               description={selectedOrg?.name}
               leftSection={badgedAvatar}
               // Signals a menu: theme, language, organizations and sign-out are all inside
-              rightSection={<ChevronsUpDown size={18} color="var(--mantine-color-dimmed)" />}
+              rightSection={<UnfoldMoreIcon size={18} style={{ color: 'var(--mantine-color-dimmed)' }} />}
               noWrap
               h="100%"
               px="md"
@@ -168,7 +170,7 @@ export function UserButton({
           )}
           <Menu.Divider />
           <Menu.Item
-            leftSection={<Settings size={20} />}
+            leftSection={<SettingsIcon size={20} />}
             rightSection={
               invites.length > 0 ? (
                 <Badge size="sm" circle color="red" aria-label={t('settings.tab.invites')}>
@@ -183,7 +185,7 @@ export function UserButton({
           <Menu.Divider />
           <PreferencesMenuSection />
           <Menu.Divider />
-          <Menu.Item leftSection={<LogOut size={20} />} onClick={handleSignOut}>
+          <Menu.Item leftSection={<LogoutIcon size={20} />} onClick={handleSignOut}>
             {t('user.signOut')}
           </Menu.Item>
           {footer && (

@@ -14,6 +14,9 @@ export const uz: Dictionary = {
   'common.moreActionsFor': 'Boshqa amallar: {name}',
   'common.tableContent': 'Jadval mazmuni',
   'common.typeToConfirm': 'Tasdiqlash uchun {text} deb yozing',
+  'common.expandSheet': 'Panelni kengaytirish',
+  'common.scrollStart': 'Chapga surish',
+  'common.scrollEnd': 'O‘ngga surish',
 
   'signIn.title': 'Hisobingizga kirish',
   'signUp.title': 'Hisob yaratish',

@@ -1,8 +1,8 @@
 import { Button, Switch } from '@mantine/core';
-import { Lock, Mail, ShieldCheck, Trash2 } from 'lucide-react';
 
+import { DeleteIcon, LockIcon, MailIcon, VerifiedUserIcon } from '@/components/uiKit/Icon';
 import { SettingsGroup } from '@/components/uiKit/SettingsGroup';
-import { render, screen, userEvent } from '@/test/index';
+import { render, screen, userEvent } from '@/test';
 
 import { SettingsRow } from './SettingsRow';
 
@@ -11,9 +11,9 @@ describe('SettingsGroup + SettingsRow', () => {
     const onChange = vi.fn();
     render(
       <SettingsGroup title="Account" description="How you sign in">
-        <SettingsRow icon={Mail} label="Email" value="aziz@example.com" />
+        <SettingsRow icon={MailIcon} label="Email" value="aziz@example.com" />
         <SettingsRow
-          icon={Lock}
+          icon={LockIcon}
           color="orange"
           label="Password"
           description="Last changed in March"
@@ -32,9 +32,9 @@ describe('SettingsGroup + SettingsRow', () => {
   it('puts every row on its own tile, with no card around them, and renders nothing without rows', () => {
     const { container, rerender } = render(
       <SettingsGroup>
-        <SettingsRow icon={Mail} label="Name" />
-        <SettingsRow icon={Mail} label="Email" />
-        <SettingsRow icon={Mail} label="Phone" />
+        <SettingsRow icon={MailIcon} label="Name" />
+        <SettingsRow icon={MailIcon} label="Email" />
+        <SettingsRow icon={MailIcon} label="Phone" />
       </SettingsGroup>,
     );
     expect(container.querySelectorAll('li')).toHaveLength(3);
@@ -47,8 +47,8 @@ describe('SettingsGroup + SettingsRow', () => {
   it('leads every row with its icon, tinted by the row color — red for a danger row', () => {
     const { container } = render(
       <SettingsGroup>
-        <SettingsRow icon={Lock} color="orange" label="Password" />
-        <SettingsRow icon={Trash2} color="blue" danger label="Delete account" />
+        <SettingsRow icon={LockIcon} color="orange" label="Password" />
+        <SettingsRow icon={DeleteIcon} color="blue" danger label="Delete account" />
       </SettingsGroup>,
     );
     const icons = container.querySelectorAll('.mantine-ThemeIcon-root');
@@ -61,16 +61,41 @@ describe('SettingsGroup + SettingsRow', () => {
     render(
       <SettingsGroup>
         <SettingsRow
-          icon={ShieldCheck}
+          icon={VerifiedUserIcon}
           label="Two-step verification"
           description="A code from your phone at every sign-in"
           action={(aria) => <Switch {...aria} />}
         />
-        <SettingsRow icon={Mail} label="Newsletter" action={(aria) => <Switch {...aria} />} />
+        <SettingsRow icon={MailIcon} label="Newsletter" action={(aria) => <Switch {...aria} />} />
       </SettingsGroup>,
     );
     const twoStep = screen.getByRole('switch', { name: 'Two-step verification' });
     expect(twoStep).toHaveAccessibleDescription('A code from your phone at every sign-in');
     expect(screen.getByRole('switch', { name: 'Newsletter' })).not.toHaveAttribute('aria-describedby');
+  });
+
+  // M3 (Android Settings): the setting's name over its current value, and the row itself opens its editor
+  it('makes the whole row the button that edits the setting, its value under the name', async () => {
+    const onEdit = vi.fn();
+    render(
+      <SettingsGroup>
+        <SettingsRow icon={MailIcon} label="Email" value="aziz@example.com" onClick={onEdit} />
+      </SettingsGroup>,
+    );
+    const row = screen.getByRole('button', { name: /Email/ });
+    expect(row).toHaveTextContent('aziz@example.com');
+    await userEvent.click(row);
+    expect(onEdit).toHaveBeenCalledOnce();
+  });
+
+  it('fades a row that cannot be changed now, and does not run it', async () => {
+    const onEdit = vi.fn();
+    render(
+      <SettingsGroup>
+        <SettingsRow icon={MailIcon} label="Hyros account" value="Add a Hyros API first" onClick={onEdit} disabled />
+      </SettingsGroup>,
+    );
+    await userEvent.click(screen.getByText('Hyros account'));
+    expect(onEdit).not.toHaveBeenCalled();
   });
 });

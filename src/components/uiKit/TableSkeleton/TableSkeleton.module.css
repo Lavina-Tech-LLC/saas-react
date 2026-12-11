@@ -1,0 +1,4 @@
+/* A placeholder line: the 12px bar 6px from the cell's edges above and below, as tall as a line of cell text */
+.line {
+  margin-block: 6px;
+}

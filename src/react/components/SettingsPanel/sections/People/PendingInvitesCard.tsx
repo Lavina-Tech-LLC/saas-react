@@ -1,8 +1,8 @@
 import { ThemeIcon } from '@mantine/core';
-import { Mail, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
+import { CloseIcon, MailIcon } from '@/components/uiKit/Icon';
 import { ListItem } from '@/components/uiKit/List';
 import { RelativeTime } from '@/components/uiKit/RelativeTime';
 import { SegmentedList } from '@/components/uiKit/SegmentedList';
@@ -42,7 +42,7 @@ export function PendingInvitesCard({ orgId }: { orgId: string }) {
             leadingType="avatar"
             leading={
               <ThemeIcon variant="light" color="violet">
-                <Mail />
+                <MailIcon />
               </ThemeIcon>
             }
             headline={invite.email || invite.phone}
@@ -53,7 +53,13 @@ export function PendingInvitesCard({ orgId }: { orgId: string }) {
                 <TableActions
                   name={invite.email || invite.phone || ''}
                   actions={[
-                    { key: 'revoke', label: revoke, icon: X, destructive: true, onClick: () => setRevoking(invite) },
+                    {
+                      key: 'revoke',
+                      label: revoke,
+                      icon: CloseIcon,
+                      destructive: true,
+                      onClick: () => setRevoking(invite),
+                    },
                   ]}
                 />
               </>

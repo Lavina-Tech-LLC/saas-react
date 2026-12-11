@@ -1,8 +1,8 @@
 import { Button, FileButton, Group, Paper, Stack, Text } from '@mantine/core';
-import { ImageIcon, Upload } from 'lucide-react';
 import { useRef, useState, type DragEvent } from 'react';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
+import { ImageIcon, UploadIcon } from '@/components/uiKit/Icon';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
 import { useT } from '../../context';
@@ -101,7 +101,7 @@ export function AvatarUploadModal({ opened, onClose, onUpload, isLoading, upload
             onDrop={onDrop}
           >
             <Stack align="center" gap="xs">
-              <Upload size={32} color="var(--mantine-color-dimmed)" />
+              <UploadIcon size={32} style={{ color: 'var(--mantine-color-dimmed)' }} />
               <Text fw={600}>{t('avatar.drop')}</Text>
               <Text fz="sm" c="dimmed">
                 {t('avatar.formats')}

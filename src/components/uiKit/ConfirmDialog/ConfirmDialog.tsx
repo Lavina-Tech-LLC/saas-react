@@ -1,10 +1,10 @@
 import { Button, TextInput, type MantineColor } from '@mantine/core';
-import type { LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppAlert } from '@/components/uiKit/AppAlert';
 import { BasicDialog } from '@/components/uiKit/BasicDialog';
+import { type IconComponent } from '@/components/uiKit/Icon';
 
 interface ConfirmDialogProps {
   opened: boolean;
@@ -26,7 +26,7 @@ interface ConfirmDialogProps {
   /** Type-to-confirm: the confirm button stays disabled until this exact text is typed (e.g. the record's name). */
   confirmText?: string;
   /** A tonal tile in `color` before the title (e.g. a trash can). None by default. */
-  icon?: LucideIcon;
+  icon?: IconComponent;
 }
 
 // LM3 §20 — the one confirmation dialog, on BasicDialog. While loading nothing closes it; a failure shows inside it.

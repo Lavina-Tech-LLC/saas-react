@@ -1,9 +1,9 @@
 import { Button, Select } from '@mantine/core';
-import { Link, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/uiKit/ConfirmDialog';
 import { EmptyState } from '@/components/uiKit/EmptyState';
+import { AddIcon, LinkIcon } from '@/components/uiKit/Icon';
 import { BottomSheet } from '@/components/uiKit/Sheets';
 
 import type { InviteLink, Role } from '../../../../../auth/types';
@@ -46,13 +46,13 @@ export function InviteLinksCard({ orgId, assignableRoles }: { orgId: string; ass
     <SettingsBlock
       title={t('people.inviteLinks')}
       action={
-        <Button variant="light" leftSection={<Plus size={18} />} onClick={() => setCreatingOpen(true)}>
+        <Button variant="light" leftSection={<AddIcon size={18} />} onClick={() => setCreatingOpen(true)}>
           {t('people.createLink')}
         </Button>
       }
     >
       {inviteLinks.length === 0 ? (
-        <EmptyState icon={Link} title={t('people.noInviteLinks')} description={t('people.noInviteLinksHint')} />
+        <EmptyState icon={LinkIcon} title={t('people.noInviteLinks')} description={t('people.noInviteLinksHint')} />
       ) : (
         <InviteLinksTable links={inviteLinks} onRevoke={setRevoking} />
       )}
