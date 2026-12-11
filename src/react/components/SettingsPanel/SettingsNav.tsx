@@ -24,7 +24,7 @@ const count = (key: SettingsTab, invites: number) =>
 
 // The Google Account rail: a tonal icon circle and the name; the open section sits on a pill in the dialog's tile tone
 // (the second of LM3's two backgrounds, as the tiles in the section beside it)
-const navStyles = (active: boolean) => ({
+const navStyles = {
   root: {
     width: 'fit-content',
     maxWidth: '100%',
@@ -35,8 +35,10 @@ const navStyles = (active: boolean) => ({
     '--nl-color': 'var(--mantine-color-text)',
   },
   section: { marginInlineEnd: 12 },
-  label: { fontWeight: active ? 600 : 500 },
-});
+  // One weight whether open or not, as LM3's sidebar: a bolder label widened its pill (the pill is as wide as its label)
+  // and the sections nudged as one was picked; the open one is told by its pill
+  label: { fontWeight: 500 },
+};
 
 /** The sections beside the open one (from sm 840, in the settings dialog), as on myaccount.google.com. */
 export function SettingsNav({ items, active, onSelect, invites }: SettingsNavProps) {
@@ -58,7 +60,7 @@ export function SettingsNav({ items, active, onSelect, invites }: SettingsNavPro
             active={key === active}
             aria-current={key === active ? 'page' : undefined}
             onClick={() => onSelect(key)}
-            styles={navStyles(key === active)}
+            styles={navStyles}
           />
         ))}
       </Stack>

@@ -101,6 +101,28 @@ describe('ScrollerTabs', () => {
     vi.restoreAllMocks();
   });
 
+  it('keeps the chosen tab in view when the router puts the row back after the navigation', async () => {
+    const box = (name: 'offsetLeft' | 'offsetWidth' | 'clientWidth', get: (el: HTMLElement) => number) =>
+      vi.spyOn(HTMLElement.prototype, name, 'get').mockImplementation(function (this: HTMLElement) {
+        return get(this);
+      });
+    box('offsetWidth', () => 120);
+    box('clientWidth', () => 200);
+    box('offsetLeft', (el) =>
+      el.getAttribute('role') === 'tab' ? [...el.parentElement!.children].indexOf(el) * 120 : 0,
+    );
+    const { rerender } = render(<ScrollerTabs tabs={TABS} value="details" />);
+    const row = document.querySelector<HTMLElement>('.mantine-Scroller-container')!;
+
+    rerender(<ScrollerTabs tabs={TABS} value="images" />);
+    // TanStack Router's scroll restoration, after the render: the row where the last location had it
+    row.scrollLeft = 0;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    expect(row.scrollLeft).toBe(40);
+    vi.restoreAllMocks();
+  });
+
   it('shows a count after the label, read with the name, filled on the chosen tab', async () => {
     const views = [
       { value: 'all', label: 'All', count: 1240 },

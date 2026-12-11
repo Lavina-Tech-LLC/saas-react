@@ -80,8 +80,15 @@ export function ScrollerTabs({
   // that is there — all of them, or only the chosen one's when the others unmount)
   const panelControls = (value: string) =>
     props.keepMounted !== false || value === active ? { 'aria-controls': `${tabsId}-panel-${value}` } : {};
-  // Also once the list reaches the page's row
-  useEffect(() => revealTab(listRef.current), [active, slot]);
+  // Also once the list reaches the page's row; and again in the next frame, before it is painted: tabs kept in the URL
+  // navigate, and the router's scroll restoration then puts every element the last page scrolled back where it was
+  // (TanStack Router's scrollRestoration carries their positions over to the new location), so a row that scrolled to
+  // its first or last tabs jumped back and hid the one just chosen
+  useEffect(() => {
+    revealTab(listRef.current);
+    const frame = requestAnimationFrame(() => revealTab(listRef.current));
+    return () => cancelAnimationFrame(frame);
+  }, [active, slot]);
   useIndicatorSlide(listRef, active);
   const list = (
     <Tabs.List key="list" ref={listRef} aria-label={ariaLabel}>
